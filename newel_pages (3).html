@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newel — Full Site Prototype 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cormorant:ital,wght@0,300;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--cr:#F8F2E8;--crd:#FBF5EB;--gp:#EFD9AC;--g:#D6AD53;--gd:#BD9745;--gf:rgba(214,173,83,.12);
+--k:#1C1C1E;--km:#424242;--kl:#888;--b:rgba(28,28,30,.1);--w:#FFF;
+--sf:"Cormorant Garamond",Georgia,serif;--sd:"Cormorant",Georgia,serif;--ss:"Jost",sans-serif;
+--nh:150px;--ez:cubic-bezier(.25,.46,.45,.94);
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--sf);background:var(--cr);color:var(--k);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--g)}
+#pnav{position:fixed;top:0;left:0;right:0;z-index:2000;background:var(--k);height:38px;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#pnav::-webkit-scrollbar{display:none}
+.plbl{font-family:var(--ss);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:0 16px;white-space:nowrap;flex-shrink:0;border-right:1px solid rgba(255,255,255,.08)}
+.pb{font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);padding:0 13px;height:38px;white-space:nowrap;flex-shrink:0;border-right:1px solid rgba(255,255,255,.06);transition:color .2s,background .2s}
+.pb:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.05)}
+.pb.on{color:var(--g);background:rgba(214,173,83,.08)}
+.snav{position:sticky;top:38px;z-index:999;height:var(--nh);display:flex;align-items:center;justify-content:space-between;padding:0 56px;background:rgba(248,242,232,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--b)}
+.nlogo{font-family:var(--ss);font-size:13px;letter-spacing:.28em;font-weight:500;text-transform:uppercase}
+.nlinks{display:flex;align-items:center;gap:24px;list-style:none}
+.nlinks a{font-family:var(--ss);font-size:10px;letter-spacing:.16em;text-transform:uppercase;position:relative;padding-bottom:3px}
+.nlinks a::after{content:"";position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--g);transition:width .3s var(--ez)}
+.nlinks a:hover::after{width:100%}
+.nact{display:flex;align-items:center;gap:18px}
+.nsrch{flex:1;max-width:300px;margin:0 22px}
+.nsrchi{width:100%;background:rgba(28,28,30,.04);border:none;border-bottom:1px solid var(--b);padding:8px 0;font-family:var(--sf);font-size:15px;color:var(--k);outline:none;caret-color:var(--g)}
+.nsrchi::placeholder{color:var(--kl)}
+.nibt{font-family:var(--ss);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--km);transition:color .25s}
+.sftr{background:var(--k);padding:68px 56px 36px;color:rgba(255,255,255,.4)}
+.fgrd{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.fbl{font-family:var(--ss);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--w);font-weight:500}
+.fbp{font-family:var(--sf);font-size:14px;font-weight:300;line-height:1.7;margin-top:14px;max-width:240px}
+.fch{font-family:var(--ss);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:16px}
+.fcl{list-style:none;display:flex;flex-direction:column;gap:10px}
+.fcl a{font-family:var(--sf);font-size:14px;font-weight:300;color:rgba(255,255,255,.38);transition:color .25s}
+.fcl a:hover{color:rgba(255,255,255,.8)}
+.fbot{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid rgba(255,255,255,.06)}
+.fcp{font-family:var(--ss);font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.2)}
+.fll{display:flex;gap:16px}
+.fll a{font-family:var(--ss);font-size:10px;letter-spacing:.1em;color:rgba(255,255,255,.2);transition:color .25s}
+.fll a:hover{color:rgba(255,255,255,.5)}
+.fsoc{display:flex;gap:14px;margin-top:20px}
+.fsoc a{font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.28);transition:color .25s}
+.fsoc a:hover{color:var(--g)}
+.eye{font-family:var(--ss);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gd);margin-bottom:14px;display:block}
+.sec{padding:68px 56px}
+.sh{font-family:var(--ss);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gd);margin-bottom:12px;display:block}
+.st{font-family:var(--sf);font-size:clamp(28px,3.5vw,46px);font-weight:300;line-height:1.15;letter-spacing:-.01em}
+.st em{font-style:italic}
+.sb{font-family:var(--sf);font-size:17px;font-weight:300;line-height:1.75;color:var(--km)}
+.bp{font-family:var(--ss);font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:15px 34px;background:var(--g);color:var(--k);display:inline-block;transition:background .25s,transform .2s}
+.bp:hover{background:var(--gd);transform:translateY(-1px)}
+.bs{font-family:var(--ss);font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:14px 34px;border:1px solid var(--b);color:var(--k);display:inline-block;transition:border-color .25s}
+.bs:hover{border-color:var(--km)}
+.bdk{font-family:var(--ss);font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:15px 34px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);display:inline-block;transition:border-color .25s,color .25s}
+.bdk:hover{border-color:rgba(255,255,255,.6);color:var(--w)}
+.tl{font-family:var(--ss);font-size:10px;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--g);padding-bottom:2px;display:inline-block;transition:color .25s}
+.tl:hover{color:var(--gd)}
+.ia{background:linear-gradient(135deg,#3D3327,#2C2924)}.ib{background:linear-gradient(135deg,#4A4038,#3A3228)}
+.ic{background:linear-gradient(135deg,#2C2924,#4A3A30)}.id{background:linear-gradient(135deg,#5C4A38,#3D3327)}
+.ie{background:linear-gradient(135deg,#3A3228,#2C2924)}.if{background:linear-gradient(135deg,#4F3D2E,#3A3228)}.ig{background:linear-gradient(135deg,#2C2924,#5C4A38)}
+.pg{display:none}.pg.on{display:block}
+.fld{margin-bottom:20px}
+.lbl{font-family:var(--ss);font-size:9px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:9px;display:block}
+.inp{width:100%;background:none;border:none;border-bottom:1px solid var(--b);padding:10px 0;font-family:var(--sf);font-size:16px;color:var(--k);outline:none;caret-color:var(--g);transition:border-color .25s}
+.inp:focus{border-color:var(--g)}
+.inp::placeholder{color:var(--kl)}
+.inpd{color:rgba(255,255,255,.85);border-bottom-color:rgba(255,255,255,.15)}
+.inpd:focus{border-bottom-color:rgba(255,255,255,.45)}
+.inpd::placeholder{color:rgba(255,255,255,.25)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sel{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' fill='none' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 2px center;padding-right:16px;cursor:pointer}
+.ta{resize:vertical;min-height:86px}
+.pc{cursor:pointer;position:relative}
+.pci{aspect-ratio:3/4;overflow:hidden;position:relative}
+.pcii{width:100%;height:100%;transition:transform .55s var(--ez)}
+.pc:hover .pcii{transform:scale(1.04)}
+.pcbg{position:absolute;top:14px;left:14px;font-family:var(--ss);font-size:8px;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;z-index:2}
+.pcbg-o{background:var(--k);color:var(--cr)}.pcbg-n{background:var(--g);color:var(--k)}
+.pcst{position:absolute;top:14px;right:14px;width:32px;height:32px;background:rgba(248,242,232,.85);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;z-index:2}
+.pc:hover .pcst{opacity:1}
+.pcst svg{width:16px;height:16px;stroke:var(--k)}
+.pcb{padding:16px 0}
+.pccat{font-family:var(--ss);font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--gd)}
+.pct{font-family:var(--sf);font-size:16px;font-weight:300;color:var(--k);margin-top:6px;line-height:1.35}
+.pcsu{font-family:var(--sf);font-size:13px;font-weight:300;font-style:italic;color:var(--kl);margin-top:3px}
+.pcp{font-family:var(--sf);font-size:16px;color:var(--k);margin-top:10px}
+/* PLP */
+.plpbar{display:flex;align-items:center;justify-content:space-between;padding:30px 56px 18px;border-bottom:1px solid var(--b);position:sticky;top:calc(38px + var(--nh));z-index:99;background:rgba(248,242,232,.97);backdrop-filter:blur(8px)}
+.plpbc{font-family:var(--ss);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--kl)}
+.plpcnt{font-family:var(--sf);font-size:14px;font-weight:300;color:var(--km);font-style:italic}
+.pvt{display:flex;gap:2px}
+.pvb{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--b);cursor:pointer;transition:background .2s}
+.pvb.on{background:var(--k);border-color:var(--k)}
+.pvb.on svg{stroke:#fff}
+.afbar{display:flex;flex-wrap:wrap;gap:7px;padding:13px 56px;border-bottom:1px solid var(--b);background:var(--crd);position:sticky;top:calc(38px + var(--nh) + 67px);z-index:98;backdrop-filter:blur(8px)}
+.aft{display:flex;align-items:center;gap:6px;font-family:var(--ss);font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border:1px solid var(--b);color:var(--km);cursor:pointer}
+.plpw{display:grid;grid-template-columns:320px 1fr}
+.plpsb{border-right:1px solid var(--b);padding:30px 28px;position:sticky;top:calc(38px + var(--nh) + 108px);height:calc(100vh - 38px - var(--nh) - 108px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.fsec{margin-bottom:0;border-bottom:1px solid var(--b)}
+.fsec:last-child{border-bottom:none}
+.fhd{font-family:var(--ss);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--km);padding:16px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;transition:color .2s}
+.fhd:hover{color:var(--k)}
+.fhd svg{transition:transform .25s var(--ez);stroke:var(--kl);flex-shrink:0}
+.fsec.open .fhd svg{transform:rotate(180deg)}
+.fopts{display:none;flex-direction:column;gap:8px;padding-bottom:16px}
+.fsec.open .fopts{display:flex}
+.fopt{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.foptl{font-family:var(--sf);font-size:14px;font-weight:300;color:var(--km);display:flex;align-items:center;gap:8px}
+.fopt:hover .foptl{color:var(--k)}
+.foptl input[type=checkbox]{accent-color:var(--g);width:13px;height:13px}
+.foptc{font-family:var(--ss);font-size:10px;color:var(--kl)}
+.frr{display:flex;gap:8px;margin-top:10px}
+.fri{flex:1;border:1px solid var(--b);padding:7px 10px;font-family:var(--sf);font-size:14px;color:var(--k);background:transparent;outline:none;caret-color:var(--g)}
+.fri:focus{border-color:var(--g)}
+.plpg{padding:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+/* PDP */
+.pdpw{display:grid;grid-template-columns:1fr 400px;min-height:80vh}
+.pdpgal{padding:56px 26px 26px;background:var(--crd);position:sticky;top:calc(38px + var(--nh));height:calc(100vh - 38px - var(--nh));display:flex;gap:10px}
+.pdpts{display:flex;flex-direction:column;gap:7px;width:66px;flex-shrink:0}
+.pdpt{width:66px;height:82px;overflow:hidden;border:1px solid transparent;transition:border-color .2s;cursor:pointer}
+.pdpt.on{border-color:var(--g)}
+.pdpti{width:100%;height:100%}
+.pdpm{flex:1;overflow:hidden;position:relative}
+.pdpmi{width:100%;height:100%;transition:transform .6s var(--ez)}
+.pdpm:hover .pdpmi{transform:scale(1.03)}
+.pdpzm{position:absolute;bottom:16px;right:16px;font-family:var(--ss);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(28,28,30,.45)}
+.pdpd{padding:74px 40px 44px;overflow-y:auto;max-height:calc(100vh - 38px - var(--nh))}
+.pdpd::-webkit-scrollbar{width:0}
+.pdpbc{font-family:var(--ss);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--kl);margin-bottom:16px}
+.pdpbc span{margin:0 6px;color:var(--b)}
+.pdpcat{font-family:var(--ss);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gd);border:1px solid var(--g);padding:5px 12px;display:inline-block;margin-bottom:16px}
+.pdpti2{font-family:var(--sd);font-size:clamp(24px,3vw,36px);font-weight:300;line-height:1.1;letter-spacing:-.01em}
+.pdpsu{font-family:var(--sf);font-size:15px;font-weight:300;font-style:italic;color:var(--kl);margin-top:9px}
+.pdpme{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--b)}
+.pdpmi2 dt{font-family:var(--ss);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--kl);margin-bottom:4px}
+.pdpmi2 dd{font-family:var(--sf);font-size:14px;font-weight:300}
+.pdppr{display:flex;align-items:baseline;gap:14px;margin-top:20px;padding-top:20px;border-top:1px solid var(--b)}
+.pdpprc{font-family:var(--sf);font-size:32px;font-weight:300}
+.pdpav{font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gd);border:1px solid var(--g);padding:4px 10px}
+.pdpacts{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.pdpacts .bp,.pdpacts .bs{width:100%;text-align:center}
+.pdpar{display:flex;gap:8px}
+.pdpar .bs{flex:1;text-align:center}
+.trst{display:flex;flex-direction:column;gap:10px;margin-top:24px;padding:16px;background:var(--crd);border:1px solid var(--b)}
+.trit{display:flex;align-items:center;gap:12px;font-family:var(--sf);font-size:13px;font-weight:300;color:var(--km)}
+.trico{width:24px;height:24px;border-radius:50%;border:1px solid var(--b);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--gd)}
+.pdpdesc{margin-top:26px;padding-top:26px;border-top:1px solid var(--b)}
+.pdpdlbl{font-family:var(--ss);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--km);margin-bottom:11px}
+.pdpdtxt{font-family:var(--sf);font-size:15px;font-weight:300;line-height:1.75;color:var(--km)}
+.pdpsp{width:100%;border-collapse:collapse;margin-top:9px}
+.pdpsp tr{border-bottom:1px solid var(--b)}
+.pdpsp td{padding:9px 0;font-family:var(--sf);font-size:14px;font-weight:300;vertical-align:top}
+.pdpsp td:first-child{color:var(--kl);width:44%;font-size:11px;font-family:var(--ss);letter-spacing:.1em;text-transform:uppercase}
+.pdprel{padding:64px 56px;border-top:1px solid var(--b)}
+.pdprg{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:32px}
+/* About */
+.aboh{display:grid;grid-template-columns:1fr 1fr;min-height:86vh}
+.abohl{display:flex;flex-direction:column;justify-content:flex-end;padding:76px 56px;background:var(--k);position:relative}
+.abohr{position:relative;overflow:hidden}
+.abohri{position:absolute;inset:0}
+.abst{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--b);background:var(--crd)}
+.absit{padding:38px 30px;border-right:1px solid var(--b);border-bottom:1px solid var(--b)}
+.absit:last-child{border-right:none}
+.absin{font-family:var(--sd);font-size:clamp(38px,5vw,64px);font-weight:300;color:var(--gd);line-height:1}
+.absil{font-family:var(--ss);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--kl);margin-top:9px}
+.avwrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);margin:0 56px}
+.av{background:var(--cr);padding:44px 36px}
+.avico{font-family:var(--sd);font-size:48px;font-weight:300;color:var(--gp);line-height:1;margin-bottom:16px}
+.avt{font-family:var(--sf);font-size:21px;font-weight:300;margin-bottom:11px}
+.avb{font-family:var(--sf);font-size:15px;font-weight:300;color:var(--km);line-height:1.7}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:40px}
+.tcrd{cursor:pointer}
+.tci{aspect-ratio:3/4;overflow:hidden}
+.tcii{width:100%;height:100%;transition:transform .5s var(--ez)}
+.tcrd:hover .tcii{transform:scale(1.04)}
+.tcn{font-family:var(--sf);font-size:18px;font-weight:300;margin-top:13px}
+.tcr{font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--kl);margin-top:4px}
+/* Trade */
+.trh{display:grid;grid-template-columns:1fr 1fr;min-height:76vh}
+.trhimg{position:relative;overflow:hidden}
+.trhcon{display:flex;flex-direction:column;justify-content:center;padding:76px 64px}
+.trbgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--b);border-left:1px solid var(--b);margin:0 56px 64px}
+.trb{padding:38px 32px;border-right:1px solid var(--b);border-bottom:1px solid var(--b);transition:background .25s}
+.trb:hover{background:var(--gf)}
+.trbn{font-family:var(--sf);font-size:44px;font-weight:300;color:var(--gp);line-height:1;margin-bottom:16px}
+.trbt{font-family:var(--sf);font-size:18px;font-weight:300;margin-bottom:8px;line-height:1.3}
+.trbb{font-family:var(--sf);font-size:14px;font-weight:300;color:var(--km);line-height:1.65}
+.trtsts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b)}
+.trt{background:var(--crd);padding:40px 32px}
+.trtq{font-family:var(--sd);font-size:18px;font-weight:300;font-style:italic;color:var(--k);line-height:1.5;margin-bottom:22px}
+.trtq::before{content:'"';color:var(--g);font-size:1.4em;line-height:0;vertical-align:-.3em;margin-right:4px}
+.trta{font-family:var(--ss);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--kl)}
+.trtst{font-family:var(--sf);font-size:14px;font-style:italic;color:var(--km);margin-top:4px}
+.trapply{background:var(--k);padding:72px 56px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+/* Estates */
+.essteps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--b);border-left:1px solid var(--b);margin:0 56px 64px}
+.esst{padding:38px 30px;border-right:1px solid var(--b);border-bottom:1px solid var(--b)}
+.essn{font-family:var(--sf);font-size:64px;font-weight:300;color:var(--gp);line-height:1;margin-bottom:16px}
+.essti{font-family:var(--sf);font-size:18px;font-weight:300;margin-bottom:9px}
+.essb{font-family:var(--sf);font-size:14px;font-weight:300;color:var(--km);line-height:1.65}
+.essp{display:grid;grid-template-columns:1fr 1fr;min-height:500px}
+.esspimg{position:relative;overflow:hidden}
+.esspc{display:flex;flex-direction:column;justify-content:center;padding:64px 56px}
+/* Creator dir */
+.cdh{display:flex;align-items:flex-end;justify-content:space-between;padding:56px 56px 32px;border-bottom:1px solid var(--b)}
+.alflt{display:flex;flex-wrap:wrap;gap:2px;padding:16px 56px;border-bottom:1px solid var(--b);background:var(--crd)}
+.abtn{font-family:var(--ss);font-size:10px;letter-spacing:.15em;text-transform:uppercase;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;cursor:pointer;transition:all .2s;color:var(--km)}
+.abtn:hover,.abtn.on{border-color:var(--g);color:var(--k);background:var(--gf)}
+.cdgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:26px 56px}
+.cdc{position:relative;cursor:pointer}
+.cdci{aspect-ratio:1;overflow:hidden}
+.cdcii{width:100%;height:100%;transition:transform .5s var(--ez)}
+.cdc:hover .cdcii{transform:scale(1.04)}
+.cdcov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,28,30,.75) 0%,transparent 55%);opacity:0;transition:opacity .3s}
+.cdc:hover .cdcov{opacity:1}
+.cdcinfo{position:absolute;bottom:0;left:0;right:0;padding:16px;transform:translateY(6px);opacity:0;transition:all .3s}
+.cdc:hover .cdcinfo{opacity:1;transform:translateY(0)}
+.cdcn{font-family:var(--sf);font-size:17px;font-weight:300;color:var(--w)}
+.cdct{font-family:var(--ss);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--gp);margin-top:4px}
+.cdcblw{padding:11px 0 20px}
+.cdcbn{font-family:var(--sf);font-size:15px;font-weight:300}
+.cdcbt{font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--kl);margin-top:4px}
+.cdcbc{font-family:var(--sf);font-size:13px;color:var(--kl);margin-top:3px;font-style:italic}
+/* Artist profile */
+.arth{display:grid;grid-template-columns:1fr 1fr;min-height:80vh}
+.arthv{position:relative;overflow:hidden}
+.arthc{display:flex;flex-direction:column;justify-content:flex-end;padding:64px 56px;background:var(--crd);border-left:1px solid var(--b)}
+.artbio{font-family:var(--sf);font-size:17px;font-weight:300;line-height:1.8;color:var(--km)}
+.artwg{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:26px 56px}
+/* Account */
+.accl{display:grid;grid-template-columns:248px 1fr;min-height:66vh}
+.accsb{border-right:1px solid var(--b);padding:32px 26px}
+.accnav{list-style:none;display:flex;flex-direction:column;gap:0;margin-top:24px}
+.accnav li a{display:block;padding:12px 0;font-family:var(--sf);font-size:16px;font-weight:300;color:var(--km);border-bottom:1px solid var(--b);transition:color .2s}
+.accnav li a:hover,.accnav li a.on{color:var(--k)}
+.accnav li a.on{border-left:2px solid var(--g);padding-left:14px}
+.accm{padding:40px 48px}
+.acchdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;padding-bottom:26px;border-bottom:1px solid var(--b)}
+.accgr{font-family:var(--sd);font-size:clamp(26px,3vw,42px);font-weight:300;line-height:1}
+.accgr em{font-style:italic}
+.accst{font-family:var(--ss);font-size:9px;letter-spacing:.22em;text-transform:uppercase;padding:6px 14px;border:1px solid var(--g);color:var(--gd)}
+.accc2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.accc{background:var(--crd);border:1px solid var(--b);padding:22px;transition:border-color .25s;cursor:pointer}
+.accc:hover{border-color:var(--g)}
+.accnum{font-family:var(--sf);font-size:38px;font-weight:300;color:var(--gd);line-height:1;margin-bottom:7px}
+.acclbl{font-family:var(--ss);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--km)}
+.accsub{font-family:var(--sf);font-size:13px;font-style:italic;color:var(--kl);margin-top:5px}
+.otbl{width:100%;border-collapse:collapse}
+.otbl th{font-family:var(--ss);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--kl);padding:9px 0;border-bottom:1px solid var(--b);text-align:left;font-weight:400}
+.otbl td{padding:13px 0;border-bottom:1px solid var(--b);font-family:var(--sf);font-size:14px;font-weight:300;color:var(--km)}
+.otbl td:first-child{color:var(--k)}
+.ost{font-family:var(--ss);font-size:8px;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border:1px solid}
+.ost-d{border-color:rgba(100,160,100,.4);color:rgba(70,130,70,1);background:rgba(100,160,100,.06)}
+.ost-i{border-color:var(--g);color:var(--gd);background:var(--gf)}
+/* Projects */
+.pjhdr{display:flex;justify-content:space-between;align-items:center;padding:40px 56px 26px;border-bottom:1px solid var(--b)}
+.pjgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:32px 56px}
+.pjcard{border:1px solid var(--b);cursor:pointer;transition:border-color .25s,transform .25s}
+.pjcard:hover{border-color:var(--g);transform:translateY(-2px)}
+.pjimgs{display:grid;grid-template-columns:1fr 1fr;height:186px;gap:1px}
+.pjimg{overflow:hidden}
+.pjimgi{width:100%;height:100%;transition:transform .5s var(--ez)}
+.pjcard:hover .pjimgi{transform:scale(1.05)}
+.pjcb{padding:16px 16px 18px}
+.pjcn{font-family:var(--sf);font-size:18px;font-weight:300}
+.pjcc{font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--kl);margin-top:4px}
+.pjcm{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--b)}
+.pjcmi{font-family:var(--sf);font-size:13px;color:var(--km);font-style:italic}
+.pjcs{font-family:var(--ss);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--gd);border:1px solid var(--g);padding:3px 8px}
+.pjnew{border:1px dashed var(--b);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;min-height:286px;transition:border-color .25s,background .25s}
+.pjnew:hover{border-color:var(--g);background:var(--gf)}
+.pjdetail{display:none;border-top:2px solid var(--b)}
+.pjdhdr{padding:32px 56px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:flex-end}
+.pjdg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:32px 56px}
+.picard{border:1px solid var(--b);position:relative;cursor:pointer;transition:border-color .25s}
+.picard:hover{border-color:var(--g)}
+.piimg{aspect-ratio:1;overflow:hidden}
+.piimgi{width:100%;height:100%;transition:transform .5s}
+.picard:hover .piimgi{transform:scale(1.04)}
+.pib{padding:12px}
+.pin{font-family:var(--sf);font-size:14px;font-weight:300}
+.pip{font-family:var(--sf);font-size:14px;color:var(--km);margin-top:3px}
+.pinote{font-family:var(--ss);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--kl);margin-top:5px}
+.pirm{position:absolute;top:8px;right:8px;width:22px;height:22px;background:rgba(248,242,232,.9);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;font-size:13px;color:var(--km)}
+.picard:hover .pirm{opacity:1}
+/* Contact */
+.ctsp{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);margin:0 56px}
+.ctsc{background:var(--crd);padding:32px 26px;cursor:pointer;transition:background .25s}
+.ctsc:hover{background:var(--gf)}
+.ctscico{font-family:var(--sd);font-size:38px;font-weight:300;color:var(--gp);margin-bottom:13px}
+.ctscti{font-family:var(--sf);font-size:17px;font-weight:300;margin-bottom:7px}
+.ctsctxt{font-family:var(--sf);font-size:14px;font-weight:300;color:var(--km);line-height:1.6}
+.ctl{display:grid;grid-template-columns:1fr 1fr;min-height:60vh}
+.ctinfo{background:var(--k);padding:72px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.ctoname{font-family:var(--ss);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--g);margin-bottom:11px}
+.ctoaddr{font-family:var(--sf);font-size:16px;font-weight:300;line-height:1.8;color:rgba(255,255,255,.6)}
+.ctohrs{font-family:var(--sf);font-size:14px;font-weight:300;color:rgba(255,255,255,.4);margin-top:8px;font-style:italic}
+.ctlinks{list-style:none;display:flex;flex-direction:column;gap:13px}
+.ctlinks li a{font-family:var(--sf);font-size:16px;font-weight:300;color:rgba(255,255,255,.5);transition:color .25s;display:flex;align-items:center;gap:10px}
+.ctlinks li a:hover{color:var(--w)}
+.ctltp{font-family:var(--ss);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--g);width:54px}
+.ctfw{padding:64px 56px}
+/* Become Artist */
+.bah{background:var(--k);padding:72px 56px 0;overflow:hidden;position:relative}
+.bah::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gp),var(--g),transparent)}
+.bac2{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);margin:0 56px}
+.bac{background:var(--cr);padding:40px 32px}
+.bacico{font-family:var(--sd);font-size:44px;font-weight:300;color:var(--gp);margin-bottom:16px}
+.bacti{font-family:var(--sf);font-size:18px;font-weight:300;margin-bottom:9px}
+.bacb{font-family:var(--sf);font-size:14px;font-weight:300;color:var(--km);line-height:1.65}
+.baform{background:var(--crd);padding:64px 56px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+/* FAQ */
+.faql{display:grid;grid-template-columns:248px 1fr;padding:0 56px 72px;gap:68px;margin-top:40px}
+.faqnav{position:sticky;top:calc(38px + var(--nh) + 20px)}
+.faqnl{list-style:none;display:flex;flex-direction:column;gap:0}
+.faqnl li a{display:block;font-family:var(--ss);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--kl);padding:11px 0;border-bottom:1px solid var(--b);transition:color .2s}
+.faqnl li a:hover,.faqnl li a.on{color:var(--k)}
+.faqg{margin-bottom:56px}
+.faqgt{font-family:var(--sf);font-size:clamp(18px,2.5vw,28px);font-weight:300;margin-bottom:22px;padding-bottom:13px;border-bottom:2px solid var(--b)}
+.faqi{border-bottom:1px solid var(--b)}
+.faqq{display:flex;justify-content:space-between;align-items:center;padding:17px 0;cursor:pointer;font-family:var(--sf);font-size:17px;font-weight:300;color:var(--k);line-height:1.4;gap:16px;transition:color .2s}
+.faqq:hover{color:var(--km)}
+.faqq svg{flex-shrink:0;transition:transform .3s var(--ez);stroke:var(--g)}
+.faqi.on .faqq svg{transform:rotate(45deg)}
+.faqa{max-height:0;overflow:hidden;transition:max-height .4s var(--ez)}
+.faqi.on .faqa{max-height:400px}
+.faqai{padding:0 0 20px;font-family:var(--sf);font-size:16px;font-weight:300;color:var(--km);line-height:1.75}
+/* History */
+.histh{display:grid;grid-template-columns:1fr 1fr;min-height:66vh}
+.histhi{position:relative;overflow:hidden}
+.histhc{display:flex;flex-direction:column;justify-content:flex-end;padding:64px 56px}
+.tline{padding:0 56px 72px;margin-top:56px}
+.tli{display:grid;grid-template-columns:1fr 72px 1fr;gap:0;min-height:186px}
+.tll{padding:0 40px 40px 0;text-align:right;display:flex;flex-direction:column;justify-content:center}
+.tlr{padding:0 0 40px 40px;display:flex;flex-direction:column;justify-content:center}
+.tlc{display:flex;flex-direction:column;align-items:center}
+.tldot{width:12px;height:12px;border-radius:50%;background:var(--g);flex-shrink:0;margin-top:28px;position:relative;z-index:2}
+.tldot::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:1px solid var(--gp)}
+.tlline{flex:1;width:1px;background:var(--b)}
+.tlyear{font-family:var(--sd);font-size:64px;font-weight:300;color:var(--gp);line-height:1;display:block}
+.tlevt{font-family:var(--sf);font-size:18px;font-weight:300;color:var(--k);line-height:1.4;margin-bottom:8px}
+.tldet{font-family:var(--sf);font-size:15px;font-weight:300;color:var(--km);line-height:1.7}
+.tlbox{width:100%;aspect-ratio:4/3;margin-top:16px;overflow:hidden}
+.tli:nth-child(even) .tll{padding-left:40px;padding-right:0;text-align:left}
+.tli:nth-child(even) .tlr{padding-left:0;padding-right:40px;text-align:right}
+@media(max-width:1100px){
+.pdpw,.trh,.aboh,.histh,.ctl,.arth,.essp{grid-template-columns:1fr}
+.pdpgal{position:relative;top:auto;height:54vh}
+.pdpd{max-height:none;padding:62px 24px 32px}
+.trhimg,.esspimg,.abohr,.arthv,.histhi{display:none}
+.plpw{grid-template-columns:1fr}
+.plpsb{position:static;height:auto;padding:20px}
+.plpg{grid-template-columns:repeat(2,1fr)}
+.fgrd,.trapply,.baform{grid-template-columns:1fr}
+.trbgrid,.essteps{grid-template-columns:repeat(2,1fr)}
+.abst{grid-template-columns:repeat(2,1fr)}
+.avwrap,.trtsts{grid-template-columns:1fr}
+.accl{grid-template-columns:1fr}
+.accsb{border-right:none;border-bottom:1px solid var(--b)}
+.faql{grid-template-columns:1fr}
+.faqnav{display:none}
+.cdgrid,.artwg,.pdprg,.tgrid{grid-template-columns:repeat(2,1fr)}
+.pjgrid{grid-template-columns:repeat(2,1fr)}
+.tli{grid-template-columns:1fr}
+.tlc{display:none}
+.tli:nth-child(even) .tll,.tli:nth-child(even) .tlr{text-align:left;padding-left:0;padding-right:0}
+}
+@media(max-width:768px){
+.snav{padding:0 16px}.nlinks{display:none}
+.sec{padding-left:16px;padding-right:16px}
+.trbgrid,.essteps,.accc2,.pjgrid,.ctsp,.bac2,.av,.absit{grid-template-columns:1fr!important}
+.plpg,.cdgrid,.artwg,.pdprg,.tgrid,.pjdg{grid-template-columns:1fr}
+.cdh,.alflt,.esspc,.ctfw,.faql,.tline{padding-left:16px;padding-right:16px}
+.fgrd{grid-template-columns:1fr}
+}
+
+/* ══ SITE NAV ════════════════════════════════════════════════ */
+:root{--nav-maroon:#6B0D0D;--nav-maroon-h:#5a0b0b;}
+
+/* Outer wrapper — full header */
+#sitenav{position:sticky;top:38px;z-index:998;background:#fff;}
+
+/* ─── ROW 1: utility (cream bg) ─────────────────────────── */
+.nav-r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:18px 40px;background:var(--cr);border-bottom:1px solid var(--b);min-height:100px;}
+
+/* Search — left column */
+.nav-srch{display:flex;align-items:center;background:#e8e4de;border-radius:2px;padding:9px 14px;gap:10px;max-width:340px;width:100%;}
+.nav-srch input{border:none;background:transparent;font-family:var(--sf);font-size:14px;color:var(--k);outline:none;width:100%;caret-color:var(--gd);}
+.nav-srch input::placeholder{color:var(--kl);}
+.nav-srch-btn{border:none;background:none;cursor:pointer;color:var(--km);flex-shrink:0;display:flex;align-items:center;}
+
+/* Logo — center column */
+.nav-logo{text-align:center;cursor:pointer;text-decoration:none;display:block;line-height:1;}
+.nav-logo-w{font-family:"Cormorant Garamond",Georgia,serif;font-size:58px;font-weight:700;color:var(--nav-maroon);letter-spacing:.03em;display:block;line-height:1;}
+.nav-logo-est{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;}
+.nav-logo-est::before,.nav-logo-est::after{content:'';display:inline-block;width:52px;height:1px;background:#b89a6a;}
+.nav-logo-est-txt{font-family:"Jost",sans-serif;font-size:10px;letter-spacing:.3em;font-weight:500;text-transform:uppercase;color:#7a5c2e;}
+.nav-logo-sub{font-family:"Jost",sans-serif;font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:#8a6a3a;margin-top:5px;display:block;}
+.nav-logo-sub span{color:#b89a6a;margin:0 5px;}
+
+/* Right util links */
+.nav-util{display:flex;align-items:center;justify-content:flex-end;gap:4px;}
+.nav-util-sep{color:var(--b);font-size:14px;line-height:1;}
+.nav-util a{font-family:"Jost",sans-serif;font-size:11px;letter-spacing:.1em;color:var(--km);padding:4px 8px;white-space:nowrap;transition:color .2s;}
+.nav-util a:hover{color:var(--k);}
+.nav-util-icons{display:flex;align-items:center;gap:12px;margin-left:8px;}
+.nav-util-ico{border:none;background:none;cursor:pointer;color:var(--km);display:flex;align-items:center;transition:color .2s;}
+.nav-util-ico:hover{color:var(--nav-maroon);}
+
+/* ─── ROW 2: category bar (maroon) ──────────────────────── */
+.nav-r2{background:var(--nav-maroon);display:flex;align-items:center;justify-content:center;height:50px;position:relative;}
+.nav-cats{display:flex;align-items:center;justify-content:center;list-style:none;margin:0;padding:0;height:100%;}
+.nav-cat{height:100%;position:static;}
+.nav-cat-link{display:flex;align-items:center;gap:5px;height:100%;padding:0 20px;font-family:"Jost",sans-serif;font-size:10px;letter-spacing:.22em;font-weight:400;text-transform:uppercase;color:rgba(255,255,255,.88);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;border-top:3px solid transparent;transition:color .18s,background .18s,border-bottom-color .18s;}
+.nav-cat-link:hover,.nav-cat.open .nav-cat-link{color:#fff;background:rgba(0,0,0,.15);border-bottom-color:rgba(255,255,255,.5);}
+.nav-cat-link svg{opacity:.6;transition:transform .2s,opacity .2s;}
+.nav-cat-link:hover svg,.nav-cat.open .nav-cat-link svg{opacity:1;}
+.nav-cat.open .nav-cat-link svg{transform:rotate(180deg);}
+
+/* Mega panel */
+.mega-panel{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-top:3px solid var(--nav-maroon);box-shadow:0 6px 30px rgba(0,0,0,.1);z-index:1000;padding:32px 40px 36px;}
+.nav-cat.open .mega-panel{display:block;}
+.mega-row{display:flex;gap:0;}
+.mega-col{flex:1;padding:0 24px;border-right:1px solid var(--b);}
+.mega-col:first-child{padding-left:0;}
+.mega-col:last-child{border-right:none;padding-right:0;}
+.mega-col-slim{flex:.7;}
+.mega-hd{font-family:"Jost",sans-serif;font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--nav-maroon);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--b);}
+.mega-hd-gap{margin-top:18px;}
+.mega-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.mega-ul a{font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;font-weight:300;color:var(--km);transition:color .18s,padding-left .18s;display:block;}
+.mega-ul a:hover{color:var(--k);padding-left:3px;}
+.mega-all-link{display:inline-block;margin-top:12px;font-family:"Jost",sans-serif;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--nav-maroon);border-bottom:1px solid #c9a96e;padding-bottom:1px;}
+.mega-all-link:hover{color:var(--nav-maroon-h);}
+
+/* ─── STICKY COMPACT header (on scroll) ──────────────────── */
+#sitenav.compact .nav-r1{padding:8px 40px;min-height:0;border-bottom:none;}
+#sitenav.compact .nav-logo-sub{display:none;}
+#sitenav.compact .nav-logo-w{font-size:38px;}
+#sitenav.compact .nav-logo-est{margin-top:3px;}
+#sitenav.compact .nav-logo-est::before,#sitenav.compact .nav-logo-est::after{width:36px;}
+#sitenav.compact .nav-srch{max-width:240px;}
+#sitenav.compact .nav-util a{font-size:10px;}
+
+/* ─── Hamburger / mobile drawer ─────────────────────────── */
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;border:none;background:none;padding:8px;}
+.nav-ham span{display:block;width:22px;height:1.5px;background:var(--k);transition:all .3s;}
+.nav-ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.nav-ham.open span:nth-child(2){opacity:0;}
+.nav-ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.nav-drawer{display:none;position:fixed;top:38px;left:0;right:0;bottom:0;background:#fff;z-index:9999;overflow-y:auto;padding-bottom:40px;}
+.nav-drawer.open{display:block;}
+.ndr-logo{padding:20px 24px;border-bottom:1px solid var(--b);text-align:center;}
+.ndr-logo-w{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;font-weight:700;color:var(--nav-maroon);}
+.ndr-logo-s{font-family:"Jost",sans-serif;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#8a6a3a;display:block;margin-top:4px;}
+.ndr-search{padding:14px 20px;border-bottom:1px solid var(--b);}
+.ndr-search-inner{display:flex;align-items:center;background:#e8e4de;border-radius:2px;padding:10px 14px;gap:10px;}
+.ndr-search-inner input{border:none;background:transparent;font-family:"Cormorant Garamond",Georgia,serif;font-size:15px;color:var(--k);outline:none;flex:1;}
+.ndr-item{border-bottom:1px solid var(--b);}
+.ndr-hd{display:flex;justify-content:space-between;align-items:center;padding:15px 24px;font-family:"Jost",sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--k);cursor:pointer;background:none;border:none;width:100%;text-align:left;}
+.ndr-hd svg{transition:transform .2s;flex-shrink:0;stroke:var(--kl);}
+.ndr-item.open .ndr-hd svg{transform:rotate(180deg);}
+.ndr-body{display:none;padding:4px 24px 16px;}
+.ndr-item.open .ndr-body{display:block;}
+.ndr-sub{font-family:"Jost",sans-serif;font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--gd);margin:14px 0 8px;}
+.ndr-links{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.ndr-links a{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;font-weight:300;color:var(--km);}
+.ndr-util{padding:20px 24px;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--b);margin-top:4px;}
+.ndr-util a{font-family:"Jost",sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--km);}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media(max-width:1200px){
+  .nav-r1{padding:16px 24px;gap:16px;}
+  .nav-cat-link{padding:0 15px;font-size:9.5px;letter-spacing:.18em;}
+  .nav-srch{max-width:240px;}
+  .nav-util a{font-size:10px;padding:4px 5px;}
+}
+@media(max-width:900px){
+  .nav-r1{padding:14px 20px;}
+  .nav-r2{display:none;}
+  .nav-ham{display:flex;}
+  .nav-util a:not(.nav-account){display:none;}
+  .nav-util-sep{display:none;}
+  .nav-srch{max-width:180px;}
+  .nav-logo-w{font-size:40px;}
+}
+@media(max-width:600px){
+  .nav-r1{grid-template-columns:auto 1fr auto;gap:10px;padding:12px 16px;}
+  .nav-srch{max-width:140px;padding:7px 10px;}
+  .nav-srch input{width:80px;}
+  .nav-logo-w{font-size:32px;}
+  .nav-logo-est::before,.nav-logo-est::after{width:30px;}
+  .nav-logo-sub{font-size:7.5px;letter-spacing:.18em;}
+  .nav-util-icons{gap:8px;margin-left:4px;}
+}
+</style>
+</head>
+<body>
+<div id="pnav">
+  <div class="plbl">&#9658; Newel Prototype 2026</div>
+  <button class="pb on" onclick="showPage('plp')">Category / PLP</button>
+  <button class="pb" onclick="showPage('pdp')">Product Detail</button>
+  <button class="pb" onclick="showPage('pdpart')">Artist PDP</button>
+  <button class="pb" onclick="showPage('about')">About Us</button>
+  <button class="pb" onclick="showPage('trade')">Trade Services</button>
+  <button class="pb" onclick="showPage('estates')">Estates</button>
+  <button class="pb" onclick="showPage('creators')">Creator Directory</button>
+  <button class="pb" onclick="showPage('artist')">Artist Profile</button>
+  <button class="pb" onclick="showPage('account')">My Account</button>
+  <button class="pb" onclick="showPage('projects')">My Projects</button>
+  <button class="pb" onclick="showPage('contact')">Contact</button>
+  <button class="pb" onclick="showPage('become')">Become an Artist</button>
+  <button class="pb" onclick="showPage('faq')">FAQ</button>
+  <button class="pb" onclick="showPage('history')">Our History</button>
+</div>
+<nav id="sitenav">
+  <!-- Row 1: Search | Logo | Utility links -->
+  <div class="nav-r1">
+    <!-- Search -->
+    <div class="nav-srch">
+      <input type="text" placeholder="Search antiques, art, sculpture&hellip;" aria-label="Search">
+      <button class="nav-srch-btn" aria-label="Search">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6"/><path d="M14 14l4 4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <!-- Logo -->
+    <a class="nav-logo" href="#" onclick="showPage('plp')">
+      <span class="nav-logo-w">NEWEL</span>
+      <span class="nav-logo-est">
+        <span class="nav-logo-est-txt">EST 1939</span>
+      </span>
+      <span class="nav-logo-sub">ANTIQUES <span>&#10022;</span> FINE ART <span>&#10022;</span> JEWELRY</span>
+    </a>
+    <!-- Utility right -->
+    <div style="display:flex;align-items:center;justify-content:flex-end;">
+      <div class="nav-util">
+        <a href="#" onclick="showPage('estates')">Sell/Consign</a>
+        <span class="nav-util-sep">|</span>
+        <a href="#" onclick="showPage('about')">About Us</a>
+        <span class="nav-util-sep">|</span>
+        <a href="#" onclick="showPage('contact')">Contact Us</a>
+        <span class="nav-util-sep">|</span>
+        <a href="#" onclick="showPage('account')" class="nav-account">My Account</a>
+        <div class="nav-util-icons">
+          <button class="nav-util-ico" aria-label="Wishlist">
+            <svg width="20" height="20" fill="var(--nav-maroon)" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </button>
+          <button class="nav-util-ico" aria-label="Cart">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="nav-ham" id="navHam" aria-label="Menu" onclick="toggleDrawer()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Row 2: Category bar (maroon) -->
+  <div class="nav-r2" id="navCatBar">
+    <ul class="nav-cats">
+
+      <!-- FURNITURE -->
+      <li class="nav-cat" data-menu="furniture">
+        <div class="nav-cat-link" onclick="toggleMega('furniture')">Furniture <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></div>
+        <div class="mega-panel">
+          <div class="mega-row">
+            <div class="mega-col"><div class="mega-hd">Seating</div><ul class="mega-ul"><li><a href="https://newel.com/products/furniture/seating/armchairs">Armchairs</a></li><li><a href="https://newel.com/products/furniture/seating/side-chairs">Side Chairs</a></li><li><a href="https://newel.com/products/furniture/seating/bar-counter-stools">Bar &amp; Counter Stools</a></li><li><a href="https://newel.com/products/furniture/seating/benches">Benches</a></li><li><a href="https://newel.com/products/furniture/seating/chaise-daybeds">Chaises / Daybeds</a></li><li><a href="https://newel.com/products/furniture/seating/loveseats-sofas">Loveseats &amp; Sofas</a></li><li><a href="https://newel.com/products/furniture/seating/club-wing-misc-chairs">Club, Wing &amp; Misc.</a></li><li><a href="https://newel.com/products/furniture/seating/ottomans-footstools">Footstools &amp; Ottomans</a></li><li><a href="https://newel.com/products/furniture/seating/sets-sectionals">Sets &amp; Sectionals</a></li></ul><a href="https://newel.com/products/furniture/seating" class="mega-all-link">Shop All Seating &rarr;</a></div>
+            <div class="mega-col"><div class="mega-hd">Tables</div><ul class="mega-ul"><li><a href="https://newel.com/products/furniture/tables/dining-conference-tables">Dining / Conference</a></li><li><a href="https://newel.com/products/furniture/tables/center-tables-hall-tables">Center / Hall Tables</a></li><li><a href="https://newel.com/products/furniture/tables/coffee-tables">Coffee Tables</a></li><li><a href="https://newel.com/products/furniture/tables/console-tables">Console Tables</a></li><li><a href="https://newel.com/products/furniture/tables/desks-library-tables">Desks / Library Tables</a></li><li><a href="https://newel.com/products/furniture/tables/end-bedside-tables">End / Bedside Tables</a></li><li><a href="https://newel.com/products/furniture/tables/game-tables">Game Tables</a></li><li><a href="https://newel.com/products/furniture/tables/pedestals">Pedestals / Display</a></li><li><a href="https://newel.com/products/furniture/tables/vanities">Vanities</a></li></ul><a href="https://newel.com/products/furniture/tables" class="mega-all-link">Shop All Tables &rarr;</a></div>
+            <div class="mega-col"><div class="mega-hd">Storage &amp; Cases</div><ul class="mega-ul"><li><a href="https://newel.com/products/furniture/cabinets-case-goods/cabinets">Cabinets</a></li><li><a href="https://newel.com/products/furniture/cabinets-case-goods/dresser-chests">Dressers / Chests</a></li><li><a href="https://newel.com/products/furniture/cabinets-case-goods/etagere-bookcase-vitrine">Étagère / Bookcase</a></li><li><a href="https://newel.com/products/furniture/cabinets-case-goods/sideboard-buffet">Sideboard / Buffet</a></li><li><a href="https://newel.com/products/furniture/screens">Screens</a></li><li><a href="https://newel.com/products/furniture/beds">Beds &amp; Headboards</a></li><li><a href="https://newel.com/products/furniture/stands-racks">Stands &amp; Racks</a></li><li><a href="https://newel.com/products/furniture/rugs-textiles">Rugs &amp; Textiles</a></li></ul><div class="mega-hd mega-hd-gap">Architectural</div><ul class="mega-ul"><li><a href="https://newel.com/products/furniture/architectural-columns/columns">Columns</a></li><li><a href="https://newel.com/products/furniture/architectural-columns/doors-panels-windows">Doors / Panels</a></li><li><a href="https://newel.com/products/furniture/architectural-columns/fireplaces">Fireplaces</a></li><li><a href="https://newel.com/products/furniture/architectural-columns/gates">Gates</a></li></ul></div>
+            <div class="mega-col mega-col-slim"><div class="mega-hd">Popular Styles</div><ul class="mega-ul"><li><a href="https://newel.com/products/furniture#/filter:ss_style:Mid-Century">Mid-Century Modern</a></li><li><a href="https://newel.com/products/furniture#/filter:ss_style:Art%2520Deco">Art Deco</a></li><li><a href="https://newel.com/products/furniture#/filter:ss_style:French">French</a></li><li><a href="https://newel.com/products/furniture#/filter:ss_style:English">English</a></li><li><a href="https://newel.com/products/furniture#/filter:ss_style:Italian">Italian</a></li><li><a href="https://newel.com/products/victorian">Victorian</a></li><li><a href="https://newel.com/products/furniture#/filter:ss_style:Asian">Asian</a></li><li><a href="https://newel.com/products/furniture#/filter:type:Antique">Antique &amp; Vintage</a></li><li><a href="https://newel.com/products/furniture#/filter:type:Contemporary">Contemporary</a></li></ul><a href="https://newel.com/products/furniture" class="mega-all-link">Shop All Furniture &rarr;</a></div>
+          </div>
+        </div>
+      </li>
+
+      <!-- ART -->
+      <li class="nav-cat" data-menu="art">
+        <div class="nav-cat-link" onclick="toggleMega('art')">Art <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></div>
+        <div class="mega-panel">
+          <div class="mega-row">
+            <div class="mega-col"><div class="mega-hd">By Medium</div><ul class="mega-ul"><li><a href="https://newel.com/products?search=oil+paint">Oil Paintings</a></li><li><a href="https://newel.com/products?search=acrylic">Acrylic</a></li><li><a href="https://newel.com/products?search=watercolor">Watercolor / Gouache</a></li><li><a href="https://newel.com/products?search=drawing">Drawings &amp; Sketches</a></li><li><a href="https://newel.com/products/art/photography-prints">Photography</a></li><li><a href="https://newel.com/products/art/poster-prints">Posters &amp; Prints</a></li><li><a href="https://newel.com/products/art/embroidery">Embroidery</a></li><li><a href="https://newel.com/products/art/carvings">Carvings</a></li><li><a href="https://newel.com/products/art/maps-flags">Maps &amp; Flags</a></li></ul></div>
+            <div class="mega-col"><div class="mega-hd">By Genre</div><ul class="mega-ul"><li><a href="https://newel.com/products?search=Abstract">Abstract</a></li><li><a href="https://newel.com/products?search=Contemporary">Contemporary</a></li><li><a href="https://newel.com/products?search=Antique">Antique / Old Masters</a></li><li><a href="https://newel.com/products/victorian">Victorian</a></li><li><a href="https://newel.com/products/art-deco">Art Deco</a></li><li><a href="https://newel.com/products/art-nouveau">Art Nouveau</a></li><li><a href="https://newel.com/products/asian">Asian</a></li><li><a href="https://newel.com/products/middle-eastern">Middle Eastern</a></li></ul></div>
+            <div class="mega-col"><div class="mega-hd">By Subject</div><ul class="mega-ul"><li><a href="https://newel.com/products/art/portraits">Portrait</a></li><li><a href="https://newel.com/products/art/landscape">Landscape</a></li><li><a href="https://newel.com/products/art/still-life">Still Life</a></li><li><a href="https://newel.com/products?search=figurative">Figurative</a></li><li><a href="https://newel.com/products?search=floral">Floral</a></li><li><a href="https://newel.com/products?search=cityscape">Cityscape</a></li><li><a href="https://newel.com/products/art/seascape-coastal">Seascape</a></li><li><a href="https://newel.com/products/art/animals">Animals</a></li><li><a href="https://newel.com/products/art/sporting">Sporting</a></li><li><a href="https://newel.com/products/art/religious">Religious</a></li></ul><a href="https://newel.com/products/art" class="mega-all-link">Shop All Art &rarr;</a></div>
+            <div class="mega-col mega-col-slim"><div class="mega-hd">Newel Artists</div><ul class="mega-ul"><li><a href="https://newel.com/creator-collection/Natale%20Adgnot">Natale Adgnot</a></li><li><a href="https://newel.com/creator-collection/larry%20bentley">Larry Bentley</a></li><li><a href="https://newel.com/creator-collection/Gary%20DiPasquale">Gary DiPasquale</a></li><li><a href="https://newel.com/creator-collection/Ray%20Geary">Ray Geary</a></li><li><a href="https://newel.com/creator-collection/Sharone%20Halevy">Sharone Halevy</a></li><li><a href="https://newel.com/creator-collection/Kevin%20Kelly">Kevin Kelly</a></li><li><a href="https://newel.com/creator-collection/Robert%20Lee%20Morris">Robert Lee Morris</a></li><li><a href="https://newel.com/creator-collection/Karl%20Springer%20LTD">Karl Springer LTD</a></li><li><a href="https://newel.com/creator-collection/Eric%20Von%20Seibert">Eric Von Seibert</a></li></ul><a href="https://newel.com/creators-directory?action=artists" class="mega-all-link">All Artists &rarr;</a></div>
+          </div>
+        </div>
+      </li>
+
+      <!-- SCULPTURE -->
+      <li class="nav-cat" data-menu="sculpture">
+        <div class="nav-cat-link" onclick="toggleMega('sculpture')">Sculpture <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></div>
+        <div class="mega-panel">
+          <div class="mega-row">
+            <div class="mega-col"><div class="mega-hd">By Type</div><ul class="mega-ul"><li><a href="https://newel.com/products/sculpture/busts-figureheads">Busts &amp; Figureheads</a></li><li><a href="https://newel.com/products/sculpture/models">Models</a></li><li><a href="https://newel.com/products/sculpture/monumental-outdoor">Monumental / Outdoor</a></li><li><a href="https://newel.com/products/sculpture/small-sculptures">Small Sculptures</a></li><li><a href="https://newel.com/products/sculpture/small-figures">Small Figures</a></li></ul><a href="https://newel.com/products/sculpture" class="mega-all-link">Shop All Sculpture &rarr;</a></div>
+            <div class="mega-col"><div class="mega-hd">By Period</div><ul class="mega-ul"><li><a href="https://newel.com/products/sculpture#/filter:type:Contemporary">Contemporary</a></li><li><a href="https://newel.com/products/sculpture#/filter:type:Antique">Antique &amp; Vintage</a></li><li><a href="https://newel.com/products/sculpture#/filter:period:20th%2520Century">20th Century</a></li><li><a href="https://newel.com/products/sculpture#/filter:period:19th%2520Century">19th Century</a></li></ul><div class="mega-hd mega-hd-gap">By Style</div><ul class="mega-ul"><li><a href="https://newel.com/products/sculpture#/filter:ss_style:French">French</a></li><li><a href="https://newel.com/products/sculpture#/filter:ss_style:Asian">Asian</a></li><li><a href="https://newel.com/products/sculpture#/filter:ss_style:Mid-Century">Mid-Century</a></li><li><a href="https://newel.com/products/sculpture#/filter:ss_style:Italian">Italian</a></li><li><a href="https://newel.com/products/sculpture#/filter:ss_style:Continental">Continental</a></li></ul></div>
+            <div class="mega-col mega-col-slim"><div class="mega-hd">Artists in Sculpture</div><ul class="mega-ul"><li><a href="https://newel.com/creator-collection/Robert%20Lee%20Morris">Robert Lee Morris</a></li><li><a href="https://newel.com/creator-collection/Tristan%20Govignon">Tristan Govignon</a></li><li><a href="https://newel.com/creator-collection/Verso">Verso</a></li><li><a href="https://newel.com/creator-collection/Eric%20Von%20Seibert">Eric Von Seibert</a></li></ul></div>
+          </div>
+        </div>
+      </li>
+
+      <!-- MIRRORS -->
+      <li class="nav-cat" data-menu="mirrors">
+        <div class="nav-cat-link" onclick="toggleMega('mirrors')">Mirrors <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></div>
+        <div class="mega-panel">
+          <div class="mega-row">
+            <div class="mega-col"><div class="mega-hd">By Type</div><ul class="mega-ul"><li><a href="https://newel.com/products/mirrors/wall-mirrors">Wall Mirrors</a></li><li><a href="https://newel.com/products/mirrors/floor-mirrors">Floor Mirrors</a></li><li><a href="https://newel.com/products/mirrors/overmantel-mirrors">Overmantel Mirrors</a></li><li><a href="https://newel.com/products/mirrors/trumeau-mirrors">Trumeau Mirrors</a></li><li><a href="https://newel.com/products/mirrors/convex-mirrors">Convex Mirrors</a></li><li><a href="https://newel.com/products/mirrors/dressing-mirrors">Dressing Mirrors</a></li></ul><a href="https://newel.com/products/mirrors" class="mega-all-link">Shop All Mirrors &rarr;</a></div>
+            <div class="mega-col mega-col-slim"><div class="mega-hd">By Style</div><ul class="mega-ul"><li><a href="https://newel.com/products/mirrors#/filter:ss_style:Gilt">Gilt &amp; Gold</a></li><li><a href="https://newel.com/products/mirrors#/filter:ss_style:Art%2520Deco">Art Deco</a></li><li><a href="https://newel.com/products/mirrors#/filter:ss_style:French">French</a></li><li><a href="https://newel.com/products/mirrors#/filter:ss_style:Contemporary">Contemporary</a></li><li><a href="https://newel.com/products/mirrors#/filter:ss_style:Victorian">Victorian</a></li><li><a href="https://newel.com/products/mirrors#/filter:ss_style:Mid-Century">Mid-Century</a></li></ul></div>
+          </div>
+        </div>
+      </li>
+
+      <!-- DECORATIVE OBJECTS -->
+      <li class="nav-cat" data-menu="decorative">
+        <div class="nav-cat-link" onclick="toggleMega('decorative')">Decorative Objects <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></div>
+        <div class="mega-panel">
+          <div class="mega-row">
+            <div class="mega-col"><div class="mega-hd">Objects &amp; Accessories</div><ul class="mega-ul"><li><a href="https://newel.com/products/decorative-accessories/vases-urns">Vases &amp; Urns</a></li><li><a href="https://newel.com/products/decorative-accessories/clocks">Clocks</a></li><li><a href="https://newel.com/products/decorative-accessories/boxes">Boxes &amp; Containers</a></li><li><a href="https://newel.com/products/decorative-accessories/bookends">Bookends</a></li><li><a href="https://newel.com/products/decorative-accessories/barware">Barware &amp; Decanters</a></li><li><a href="https://newel.com/products/decorative-accessories/candles-candleholders">Candles &amp; Candleholders</a></li><li><a href="https://newel.com/products/decorative-accessories/trays">Trays</a></li><li><a href="https://newel.com/products/decorative-accessories/globes">Globes</a></li></ul></div>
+            <div class="mega-col"><div class="mega-hd">Tableware</div><ul class="mega-ul"><li><a href="https://newel.com/products/decorative-accessories/porcelain-ceramics">Porcelain &amp; Ceramics</a></li><li><a href="https://newel.com/products/decorative-accessories/silver">Silver &amp; Silverplate</a></li><li><a href="https://newel.com/products/decorative-accessories/glassware">Glassware</a></li><li><a href="https://newel.com/products/decorative-accessories/tableware">Tableware</a></li></ul><div class="mega-hd mega-hd-gap">More</div><ul class="mega-ul"><li><a href="https://newel.com/products/decorative-accessories/musical-instruments">Musical Instruments</a></li><li><a href="https://newel.com/products/decorative-accessories/books">Books &amp; Documents</a></li><li><a href="https://newel.com/products/art/maps-flags">Maps &amp; Flags</a></li></ul><a href="https://newel.com/products/decorative-accessories" class="mega-all-link">Shop All Decorative &rarr;</a></div>
+          </div>
+        </div>
+      </li>
+
+      <!-- LIGHTING -->
+      <li class="nav-cat" data-menu="lighting">
+        <div class="nav-cat-link" onclick="toggleMega('lighting')">Lighting <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></div>
+        <div class="mega-panel">
+          <div class="mega-row">
+            <div class="mega-col"><div class="mega-hd">By Type</div><ul class="mega-ul"><li><a href="https://newel.com/products/lighting/chandeliers">Chandeliers</a></li><li><a href="https://newel.com/products/lighting/floor-lamps">Floor Lamps</a></li><li><a href="https://newel.com/products/lighting/table-lamps">Table Lamps</a></li><li><a href="https://newel.com/products/lighting/sconces-wall-lights">Sconces &amp; Wall Lights</a></li><li><a href="https://newel.com/products/lighting/pendants">Pendants</a></li><li><a href="https://newel.com/products/lighting/lanterns">Lanterns</a></li><li><a href="https://newel.com/products/lighting/candelabra">Candelabra</a></li><li><a href="https://newel.com/products/lighting/lamp-bases">Lamp Bases</a></li></ul><a href="https://newel.com/products/lighting" class="mega-all-link">Shop All Lighting &rarr;</a></div>
+            <div class="mega-col mega-col-slim"><div class="mega-hd">By Style</div><ul class="mega-ul"><li><a href="https://newel.com/products/lighting#/filter:ss_style:Art%2520Deco">Art Deco</a></li><li><a href="https://newel.com/products/lighting#/filter:ss_style:Mid-Century">Mid-Century</a></li><li><a href="https://newel.com/products/lighting#/filter:ss_style:French">French</a></li><li><a href="https://newel.com/products/lighting#/filter:ss_style:Contemporary">Contemporary</a></li><li><a href="https://newel.com/products/lighting#/filter:ss_style:English">English</a></li><li><a href="https://newel.com/products/lighting#/filter:ss_style:Italian">Italian</a></li><li><a href="https://newel.com/products/lighting#/filter:ss_style:Asian">Asian</a></li></ul></div>
+          </div>
+        </div>
+      </li>
+
+      <!-- STYLE (editorial) -->
+      <li class="nav-cat" data-menu="style">
+        <div class="nav-cat-link" onclick="toggleMega('style')">Style <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></div>
+        <div class="mega-panel">
+          <div class="mega-row">
+            <div class="mega-col"><div class="mega-hd">Shop by Style</div><ul class="mega-ul"><li><a href="https://newel.com/products#/filter:ss_style:Mid-Century">Mid-Century Modern</a></li><li><a href="https://newel.com/products/art-deco">Art Deco</a></li><li><a href="https://newel.com/products/art-nouveau">Art Nouveau</a></li><li><a href="https://newel.com/products/victorian">Victorian</a></li><li><a href="https://newel.com/products/asian">Asian</a></li><li><a href="https://newel.com/products#/filter:ss_style:French">French</a></li><li><a href="https://newel.com/products#/filter:ss_style:English">English</a></li><li><a href="https://newel.com/products#/filter:ss_style:Italian">Italian</a></li><li><a href="https://newel.com/products#/filter:type:Contemporary">Contemporary</a></li><li><a href="https://newel.com/products/middle-eastern">Middle Eastern</a></li></ul></div>
+            <div class="mega-col mega-col-slim"><div class="mega-hd">Collections</div><ul class="mega-ul"><li><a href="https://newel.com/products/new">New Arrivals</a></li><li><a href="https://newel.com/products#/filter:ooak:true">One of a Kind</a></li><li><a href="https://newel.com/products#/filter:sale:true">On Sale</a></li></ul></div>
+          </div>
+        </div>
+      </li>
+
+      <!-- MADE TO ORDER -->
+      <li class="nav-cat">
+        <div class="nav-cat-link" onclick="showPage('trade')">Made to Order</div>
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="nav-drawer" id="navDrawer">
+    <div class="ndr-logo">
+      <span class="ndr-logo-w">NEWEL</span>
+      <span class="ndr-logo-s">EST 1939 &nbsp;&#10022;&nbsp; ANTIQUES &nbsp;&#10022;&nbsp; FINE ART &nbsp;&#10022;&nbsp; JEWELRY</span>
+    </div>
+    <div class="ndr-search">
+      <div class="ndr-search-inner">
+        <input type="text" placeholder="Search&hellip;" aria-label="Search">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6"/><path d="M14 14l4 4" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+    <div class="ndr-item">
+      <button class="ndr-hd" onclick="toggleDrItem(this)">Furniture <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></button>
+      <div class="ndr-body">
+        <div class="ndr-sub">Seating</div>
+        <ul class="ndr-links"><li><a href="#">Armchairs</a></li><li><a href="#">Side Chairs</a></li><li><a href="#">Sofas &amp; Loveseats</a></li><li><a href="#">Benches</a></li><li><a href="#">Bar Stools</a></li></ul>
+        <div class="ndr-sub">Tables</div>
+        <ul class="ndr-links"><li><a href="#">Dining Tables</a></li><li><a href="#">Console Tables</a></li><li><a href="#">Coffee Tables</a></li><li><a href="#">Desks</a></li></ul>
+        <div class="ndr-sub">More</div>
+        <ul class="ndr-links"><li><a href="#">Cabinets &amp; Storage</a></li><li><a href="#">Screens</a></li><li><a href="#">Beds &amp; Headboards</a></li><li><a href="#">Architectural</a></li></ul>
+      </div>
+    </div>
+    <div class="ndr-item">
+      <button class="ndr-hd" onclick="toggleDrItem(this)">Art <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></button>
+      <div class="ndr-body">
+        <div class="ndr-sub">By Medium</div>
+        <ul class="ndr-links"><li><a href="#">Oil Paintings</a></li><li><a href="#">Photography</a></li><li><a href="#">Works on Paper</a></li><li><a href="#">Prints &amp; Posters</a></li></ul>
+        <div class="ndr-sub">By Subject</div>
+        <ul class="ndr-links"><li><a href="#">Portrait</a></li><li><a href="#">Landscape</a></li><li><a href="#">Abstract</a></li><li><a href="#">Still Life</a></li></ul>
+      </div>
+    </div>
+    <div class="ndr-item">
+      <button class="ndr-hd" onclick="toggleDrItem(this)">Sculpture <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></button>
+      <div class="ndr-body">
+        <ul class="ndr-links"><li><a href="#">Busts &amp; Figureheads</a></li><li><a href="#">Small Sculptures</a></li><li><a href="#">Monumental</a></li><li><a href="#">Contemporary</a></li></ul>
+      </div>
+    </div>
+    <div class="ndr-item">
+      <button class="ndr-hd" onclick="toggleDrItem(this)">Mirrors <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></button>
+      <div class="ndr-body">
+        <ul class="ndr-links"><li><a href="#">Wall Mirrors</a></li><li><a href="#">Floor Mirrors</a></li><li><a href="#">Overmantel</a></li><li><a href="#">Trumeau</a></li></ul>
+      </div>
+    </div>
+    <div class="ndr-item">
+      <button class="ndr-hd" onclick="toggleDrItem(this)">Decorative Objects <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></button>
+      <div class="ndr-body">
+        <ul class="ndr-links"><li><a href="#">Vases &amp; Urns</a></li><li><a href="#">Porcelain &amp; Ceramics</a></li><li><a href="#">Silver</a></li><li><a href="#">Clocks</a></li><li><a href="#">Barware</a></li></ul>
+      </div>
+    </div>
+    <div class="ndr-item">
+      <button class="ndr-hd" onclick="toggleDrItem(this)">Lighting <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 9 6"><path d="M1 1l3.5 3.5L8 1"/></svg></button>
+      <div class="ndr-body">
+        <ul class="ndr-links"><li><a href="#">Chandeliers</a></li><li><a href="#">Floor Lamps</a></li><li><a href="#">Table Lamps</a></li><li><a href="#">Sconces</a></li></ul>
+      </div>
+    </div>
+    <div class="ndr-item"><button class="ndr-hd" onclick="showPage('creators');toggleDrawer()">Creators</button></div>
+    <div class="ndr-item"><button class="ndr-hd" onclick="showPage('estates');toggleDrawer()">Estates / Sell &amp; Consign</button></div>
+    <div class="ndr-item"><button class="ndr-hd" onclick="showPage('trade');toggleDrawer()">Made to Order / Trade</button></div>
+    <div class="ndr-util">
+      <a href="#" onclick="showPage('account');toggleDrawer()">My Account</a>
+      <a href="#" onclick="showPage('contact');toggleDrawer()">Contact Us</a>
+      <a href="#" onclick="showPage('about');toggleDrawer()">About Us</a>
+      <a href="#" onclick="showPage('estates');toggleDrawer()">Sell / Consign</a>
+    </div>
+  </div>
+</nav>
+<div class="pg on" id="pg-plp"><div class="plpbar">
+<div style="display:flex;align-items:center;gap:20px">
+  <div class="plpbc">Shop <span style="margin:0 7px;color:var(--b)">&rsaquo;</span> Furniture <span style="margin:0 7px;color:var(--b)">&rsaquo;</span> <strong style="color:var(--k)">French 18th Century</strong></div>
+  <div class="plpcnt">847 objects</div>
+</div>
+<div style="display:flex;align-items:center;gap:16px">
+  <button style="font-family:var(--ss);font-size:10px;letter-spacing:.12em;color:var(--km);display:flex;align-items:center;gap:5px">Sort: Recommended <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 9 6"><path d="M1 1l3.5 4 3.5-4"/></svg></button>
+  <div class="pvt">
+    <button class="pvb on" id="gbtn" onclick="setView('grid')" title="Grid"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 13 13"><rect x="0" y="0" width="5.5" height="5.5" stroke-width="1.2"/><rect x="7.5" y="0" width="5.5" height="5.5" stroke-width="1.2"/><rect x="0" y="7.5" width="5.5" height="5.5" stroke-width="1.2"/><rect x="7.5" y="7.5" width="5.5" height="5.5" stroke-width="1.2"/></svg></button>
+    <button class="pvb" id="lbtn" onclick="setView('list')" title="List"><svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 13 13"><line x1="0" y1="2.5" x2="13" y2="2.5" stroke-width="1.2"/><line x1="0" y1="6.5" x2="13" y2="6.5" stroke-width="1.2"/><line x1="0" y1="10.5" x2="13" y2="10.5" stroke-width="1.2"/></svg></button>
+  </div>
+</div>
+</div>
+<div class="afbar">
+  <div class="aft">French &nbsp;<span style="color:var(--kl)">&#215;</span></div>
+  <div class="aft">18th Century &nbsp;<span style="color:var(--kl)">&#215;</span></div>
+  <div class="aft">$5,000&ndash;$50,000 &nbsp;<span style="color:var(--kl)">&#215;</span></div>
+  <div class="aft">In Stock &nbsp;<span style="color:var(--kl)">&#215;</span></div>
+  <div class="aft" style="border-style:dashed;color:var(--gd)">Clear All</div>
+</div>
+<div class="plpw">
+<div class="plpsb">
+  <div class="fsec open">
+    <div class="fhd" onclick="toggleFilter(this)">Category <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 9 6"><path d="M1 1l3.5 4 3.5-4"/></svg></div>
+    <div class="fopts">
+      <div class="fopt"><label class="foptl"><input type="checkbox" checked> Chairs &amp; Seating</label><span class="foptc">214</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Tables &amp; Desks</label><span class="foptc">187</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Case Pieces</label><span class="foptc">142</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Beds &amp; Daybeds</label><span class="foptc">89</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Screens &amp; Panels</label><span class="foptc">64</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Mirrors</label><span class="foptc">151</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Lighting</label><span class="foptc">98</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Decorative Arts</label><span class="foptc">203</span></div>
+    </div>
+  </div>
+  <div class="fsec open">
+    <div class="fhd" onclick="toggleFilter(this)">Style &amp; Period <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 9 6"><path d="M1 1l3.5 4 3.5-4"/></svg></div>
+    <div class="fopts">
+      <div class="fopt"><label class="foptl"><input type="checkbox" checked> Louis XV</label><span class="foptc">124</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox" checked> Louis XVI</label><span class="foptc">108</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> R&eacute;gence</label><span class="foptc">56</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Directoire</label><span class="foptc">43</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Empire</label><span class="foptc">71</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Art Deco</label><span class="foptc">88</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Mid-Century</label><span class="foptc">145</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Contemporary</label><span class="foptc">112</span></div>
+    </div>
+  </div>
+  <div class="fsec">
+    <div class="fhd" onclick="toggleFilter(this)">Materials <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 9 6"><path d="M1 1l3.5 4 3.5-4"/></svg></div>
+    <div class="fopts">
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Walnut</label><span class="foptc">93</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Mahogany</label><span class="foptc">78</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Gilt / Gilded</label><span class="foptc">64</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Bronze / Brass</label><span class="foptc">57</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Marble</label><span class="foptc">41</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Lacquer</label><span class="foptc">35</span></div>
+    </div>
+  </div>
+  <div class="fsec">
+    <div class="fhd" onclick="toggleFilter(this)">Price Range <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 9 6"><path d="M1 1l3.5 4 3.5-4"/></svg></div>
+    <div class="fopts">
+      <div class="frr"><input class="fri" type="text" value="$5,000"><input class="fri" type="text" value="$50,000"></div>
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:12px">
+        <div class="fopt"><label class="foptl"><input type="checkbox"> Under $5,000</label></div>
+        <div class="fopt"><label class="foptl"><input type="checkbox"> $5,000 – $15,000</label></div>
+        <div class="fopt"><label class="foptl"><input type="checkbox"> $15,000 – $50,000</label></div>
+        <div class="fopt"><label class="foptl"><input type="checkbox"> $50,000 – $150,000</label></div>
+        <div class="fopt"><label class="foptl"><input type="checkbox"> $150,000+</label></div>
+      </div>
+    </div>
+  </div>
+  <div class="fsec open">
+    <div class="fhd" onclick="toggleFilter(this)">Availability <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 9 6"><path d="M1 1l3.5 4 3.5-4"/></svg></div>
+    <div class="fopts">
+      <div class="fopt"><label class="foptl"><input type="checkbox" checked> In Stock</label><span class="foptc">612</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> One of a Kind</label><span class="foptc">423</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> New Arrivals</label><span class="foptc">48</span></div>
+    </div>
+  </div>
+  <div class="fsec">
+    <div class="fhd" onclick="toggleFilter(this)">Condition <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 9 6"><path d="M1 1l3.5 4 3.5-4"/></svg></div>
+    <div class="fopts">
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Excellent</label><span class="foptc">341</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Very Good</label><span class="foptc">289</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Good</label><span class="foptc">147</span></div>
+    </div>
+  </div>
+  <div class="fsec">
+    <div class="fhd" onclick="toggleFilter(this)">Origin <svg width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 9 6"><path d="M1 1l3.5 4 3.5-4"/></svg></div>
+    <div class="fopts">
+      <div class="fopt"><label class="foptl"><input type="checkbox" checked> French</label><span class="foptc">312</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> English</label><span class="foptc">198</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Italian</label><span class="foptc">143</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> American</label><span class="foptc">87</span></div>
+      <div class="fopt"><label class="foptl"><input type="checkbox"> Asian</label><span class="foptc">65</span></div>
+    </div>
+  </div>
+</div>
+<div class="plpg" id="plpg">
+<div class="pc" onclick="showPage('pdp')"><div class="pci ia"><div class="pcii ia"></div><div class="pcbg pcbg-o">One of a Kind</div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Chairs &amp; Seating</div><div class="pct">Louis XV Carved Walnut Fauteuil, Pair</div><div class="pcsu">French, c.1750–60</div><div class="pcp">$18,500</div></div></div><div class="pc"><div class="pci ib"><div class="pcii ib"></div><div class="pcbg pcbg-n">New Arrival</div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Case Pieces</div><div class="pct">Louis XVI Marquetry Bureau Plat</div><div class="pcsu">Paris, c.1780</div><div class="pcp">$34,000</div></div></div><div class="pc"><div class="pci ic"><div class="pcii ic"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Lighting</div><div class="pct">Rock Crystal Chandelier, Four-Light</div><div class="pcsu">French, c.1760</div><div class="pcp">$48,000</div></div></div><div class="pc"><div class="pci id"><div class="pcii id"></div><div class="pcbg pcbg-o">One of a Kind</div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Tables</div><div class="pct">R&eacute;gence Walnut Commode, Three Drawers</div><div class="pcsu">French, c.1720</div><div class="pcp">$24,500</div></div></div><div class="pc"><div class="pci ie"><div class="pcii ie"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Mirrors</div><div class="pct">Gilt Trumeau Mirror with Painted Overpanel</div><div class="pcsu">French, c.1775</div><div class="pcp">$12,800</div></div></div><div class="pc"><div class="pci if"><div class="pcii if"></div><div class="pcbg pcbg-n">New Arrival</div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Chairs</div><div class="pct">Set of Eight Louis XVI Dining Chairs</div><div class="pcsu">French, c.1785</div><div class="pcp">$52,000</div></div></div><div class="pc"><div class="pci ig"><div class="pcii ig"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Case Pieces</div><div class="pct">Lacquered Chinoiserie Cabinet on Stand</div><div class="pcsu">French, c.1760</div><div class="pcp">$28,000</div></div></div><div class="pc"><div class="pci ia"><div class="pcii ia"></div><div class="pcbg pcbg-o">One of a Kind</div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Tables</div><div class="pct">Ormolu-Mounted Ebonized Centre Table</div><div class="pcsu">French, c.1790</div><div class="pcp">$44,000</div></div></div><div class="pc"><div class="pci ib"><div class="pcii ib"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Decorative</div><div class="pct">Pair of Sèvres Porcelain Urns</div><div class="pcsu">French, c.1870</div><div class="pcp">$11,200</div></div></div></div></div><div style="text-align:center;padding:40px;border-top:1px solid var(--b)"><a href="#" class="bs">Load More &mdash; 738 Remaining</a></div><footer class="sftr">
+<div class="fgrd">
+  <div><div class="fbl">NEWEL</div><p class="fbp">Since 1939. 200 Lexington Avenue, New York NY 10016. The world&rsquo;s premier source for antiques, fine art, and decorative objects.</p><div class="fsoc"><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">LinkedIn</a></div></div>
+  <div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li><li><a href="#">Fine Art</a></li><li><a href="#">Jewelry</a></li><li><a href="#">New Arrivals</a></li></ul></div>
+  <div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li><li><a href="#">Project Boards</a></li></ul></div>
+  <div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li><li><a href="#">Appraisals</a></li></ul></div>
+  <div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Our History</a></li><li><a href="#">Creators</a></li><li><a href="#">Contact</a></li></ul></div>
+</div>
+<div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span><div class="fll"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a></div></div>
+</footer></div>
+<div class="pg" id="pg-pdp"><div class="pdpw">
+<div class="pdpgal">
+  <div class="pdpts">
+    <div class="pdpt on"><div class="pdpti ia"></div></div>
+    <div class="pdpt"><div class="pdpti ib"></div></div>
+    <div class="pdpt"><div class="pdpti ic"></div></div>
+    <div class="pdpt"><div class="pdpti id"></div></div>
+    <div class="pdpt"><div class="pdpti ie"></div></div>
+  </div>
+  <div class="pdpm"><div class="pdpmi ia" id="pdpMain"></div><div class="pdpzm">+ Zoom</div></div>
+</div>
+<div class="pdpd">
+  <div class="pdpbc"><a href="#" onclick="showPage('plp')">Furniture</a><span>&rsaquo;</span>French 18th Century<span>&rsaquo;</span><strong style="color:var(--k)">Louis XV Fauteuil</strong></div>
+  <div class="pdpcat">Chairs &amp; Seating</div>
+  <h1 class="pdpti2">Louis XV Carved<br>Walnut Fauteuil</h1>
+  <div class="pdpsu">Pair &mdash; French, c.1750&ndash;1760</div>
+  <dl class="pdpme">
+    <div class="pdpmi2"><dt>Period</dt><dd>Louis XV, c.1750</dd></div>
+    <div class="pdpmi2"><dt>Origin</dt><dd>Paris, France</dd></div>
+    <div class="pdpmi2"><dt>Condition</dt><dd>Excellent</dd></div>
+    <div class="pdpmi2"><dt>Stock No.</dt><dd>NWL-F-22814</dd></div>
+  </dl>
+  <div class="pdppr"><div class="pdpprc">$18,500</div><div class="pdpav">In Stock &mdash; 1 Pair</div></div>
+  <div class="pdpacts">
+    <a href="#" class="bp">Add to Cart</a>
+    <div class="pdpar"><a href="#" class="bs">Inquire</a><a href="#" class="bs">Add to Project</a><a href="#" class="bs" style="border-color:var(--g);color:var(--gd)">Save</a></div>
+    <a href="#" class="bs">Print Tearsheet</a>
+  </div>
+  <div class="trst">
+    <div class="trit"><div class="trico">&#10022;</div>Authenticity guaranteed &mdash; full provenance documentation included</div>
+    <div class="trit"><div class="trico">&#10022;</div>White-glove delivery &amp; professional installation available</div>
+    <div class="trit"><div class="trico">&#10022;</div>Specialist available for condition reports and showroom viewings</div>
+  </div>
+  <div class="pdpdesc">
+    <div class="pdpdlbl">About This Piece</div>
+    <div class="pdpdtxt">An exceptional pair of carved walnut fauteuils in the Louis XV manner, distinguished by serpentine-carved seat rails, cabriole legs terminating in scrolled toes, and exceptionally well-preserved original carving. The shaped back frames display characteristic Rococo foliage and shell ornament at the crests. Upholstered in period-appropriate ivory brocade &mdash; replaceable at the buyer&rsquo;s direction.</div>
+  </div>
+  <div class="pdpdesc">
+    <div class="pdpdlbl">Specifications</div>
+    <table class="pdpsp">
+      <tr><td>Height</td><td>37.5 in / 95.3 cm</td></tr>
+      <tr><td>Width</td><td>24 in / 61 cm</td></tr>
+      <tr><td>Depth</td><td>20 in / 50.8 cm</td></tr>
+      <tr><td>Seat Height</td><td>17.5 in / 44.5 cm</td></tr>
+      <tr><td>Primary Material</td><td>Carved walnut</td></tr>
+      <tr><td>Condition</td><td>Excellent; minor wear consistent with age</td></tr>
+      <tr><td>Inventory</td><td>NWL-F-22814</td></tr>
+    </table>
+  </div>
+  <div class="pdpdesc">
+    <div class="pdpdlbl">Provenance &amp; Condition</div>
+    <div class="pdpdtxt">Acquired from a distinguished private collection, New England. Previously with a noted Parisian maison. Surfaces retain original finish with appropriate patina; minor losses to gilt decoration; upholstery original but worn.</div>
+  </div>
+  <div class="pdpdesc" style="border-bottom:none">
+    <div class="pdpdlbl">Shipping &amp; Delivery</div>
+    <div class="pdpdtxt">White-glove delivery available nationwide and internationally. Insurance and crating at standard rates. Contact our logistics team to discuss installation.</div>
+    <a href="#" class="tl" style="margin-top:13px;display:inline-block">Contact a Specialist</a>
+  </div>
+</div>
+</div>
+<div class="pdprel">
+  <span class="sh">You May Also Like</span>
+  <h2 class="st" style="font-size:26px">Related <em>Objects</em></h2>
+  <div class="pdprg">
+<div class="pc"><div class="pci ib"><div class="pcii ib"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Seating</div><div class="pct">Louis XV Painted Bergère</div><div class="pcsu">French, c.1755</div><div class="pcp">$11,400</div></div></div><div class="pc"><div class="pci ic"><div class="pcii ic"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Tables</div><div class="pct">Régence Walnut Side Table</div><div class="pcsu">French, c.1720</div><div class="pcp">$7,800</div></div></div><div class="pc"><div class="pci id"><div class="pcii id"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Lighting</div><div class="pct">French Gilt Bronze Sconce, Pair</div><div class="pcsu">French, c.1770</div><div class="pcp">$9,200</div></div></div><div class="pc"><div class="pci ie"><div class="pcii ie"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Mirrors</div><div class="pct">Carved Gilt Overmantel Mirror</div><div class="pcsu">French, c.1775</div><div class="pcp">$14,600</div></div></div></div></div><footer class="sftr">
+<div class="fgrd">
+  <div><div class="fbl">NEWEL</div><p class="fbp">Since 1939. 200 Lexington Avenue, New York NY 10016. The world&rsquo;s premier source for antiques, fine art, and decorative objects.</p><div class="fsoc"><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">LinkedIn</a></div></div>
+  <div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li><li><a href="#">Fine Art</a></li><li><a href="#">Jewelry</a></li><li><a href="#">New Arrivals</a></li></ul></div>
+  <div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li><li><a href="#">Project Boards</a></li></ul></div>
+  <div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li><li><a href="#">Appraisals</a></li></ul></div>
+  <div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Our History</a></li><li><a href="#">Creators</a></li><li><a href="#">Contact</a></li></ul></div>
+</div>
+<div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span><div class="fll"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a></div></div>
+</footer></div>
+<div class="pg" id="pg-pdpart"><div class="pdpw">
+<div class="pdpgal">
+  <div class="pdpts">
+    <div class="pdpt on"><div class="pdpti ic"></div></div>
+    <div class="pdpt"><div class="pdpti id"></div></div>
+    <div class="pdpt"><div class="pdpti ie"></div></div>
+  </div>
+  <div class="pdpm"><div class="pdpmi ic"></div><div class="pdpzm">+ Zoom</div></div>
+</div>
+<div class="pdpd">
+  <div style="display:flex;align-items:center;gap:13px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--b);cursor:pointer" onclick="showPage('artist')">
+    <div style="width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0"><div class="ic" style="width:100%;height:100%"></div></div>
+    <div><div style="font-family:var(--ss);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--gd);margin-bottom:3px">Artist</div><div style="font-family:var(--sf);font-size:16px;font-weight:300">Paul Evans</div><div style="font-family:var(--ss);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--kl)">Studio Furniture &middot; USA &middot; 1931&ndash;1987</div></div>
+    <div style="margin-left:auto;font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gd)">View Profile &rarr;</div>
+  </div>
+  <div class="pdpcat">Studio Furniture</div>
+  <h1 class="pdpti2">Sculpted Bronze<br>Cityscape Cabinet</h1>
+  <div class="pdpsu">Paul Evans &mdash; United States, c.1972</div>
+  <dl class="pdpme">
+    <div class="pdpmi2"><dt>Date</dt><dd>c.1972</dd></div>
+    <div class="pdpmi2"><dt>Origin</dt><dd>New Hope, PA</dd></div>
+    <div class="pdpmi2"><dt>Edition</dt><dd>Unique Work</dd></div>
+    <div class="pdpmi2"><dt>Signed</dt><dd>PE, lower left</dd></div>
+  </dl>
+  <div class="pdppr"><div class="pdpprc">$185,000</div><div class="pdpav">Available &mdash; Unique</div></div>
+  <div class="pdpacts">
+    <a href="#" class="bp">Inquire About This Work</a>
+    <div class="pdpar"><a href="#" class="bs">Add to Project</a><a href="#" class="bs">Request Condition Report</a></div>
+    <a href="#" class="bs">Schedule a Private Viewing</a>
+  </div>
+  <div class="trst">
+    <div class="trit"><div class="trico">&#10022;</div>Certificate of authenticity &mdash; full provenance documentation</div>
+    <div class="trit"><div class="trico">&#10022;</div>Published in Paul Evans: The Complete Catalogue Raisonn&eacute;</div>
+    <div class="trit"><div class="trico">&#10022;</div>Reviewed by our Senior Furniture Specialist</div>
+  </div>
+  <div class="pdpdesc">
+    <div class="pdpdlbl">About This Work</div>
+    <div class="pdpdtxt">Among the most dramatically scaled of Evans&rsquo;s Cityscape pieces, this cabinet presents a hand-welded and patinated bronze relief facade mounted on a chromed steel ground. The surface is worked in Evans&rsquo;s signature technique of torch-cut geometric forms suggesting an urban skyline. Internally fitted with four adjustable shelves behind two hinged panel doors; original chrome hardware intact.</div>
+  </div>
+  <div class="pdpdesc">
+    <div class="pdpdlbl">About Paul Evans</div>
+    <div class="pdpdtxt">Paul Evans (1931&ndash;1987) worked at the nexus of fine art and functional furniture, producing unique bronzed and welded cabinets, tables, and wall panels. His New Hope studio output is now held in major museum collections and commands strong international auction records.</div>
+    <a href="#" class="tl" style="margin-top:11px;display:inline-block" onclick="showPage('artist')">View Full Profile &amp; All Works &rarr;</a>
+  </div>
+  <div class="pdpdesc" style="border-bottom:none">
+    <div class="pdpdlbl">Provenance</div>
+    <div class="pdpdtxt">Private collection, New York; acquired directly from the artist&rsquo;s studio. Previously exhibited: &ldquo;American Studio Furniture,&rdquo; Smithsonian American Art Museum, 1998. Catalog raisonn&eacute; no. PE-1972-C-04.</div>
+  </div>
+</div>
+</div>
+<div class="pdprel" style="background:var(--crd)">
+  <span class="sh">More by Paul Evans</span>
+  <h2 class="st" style="font-size:26px">Other <em>Available Works</em></h2>
+  <div class="pdprg">
+<div class="pc"><div class="pci id"><div class="pcii id"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Table</div><div class="pct">Sculpted Bronze Dining Table, c.1969</div><div class="pcsu">Unique</div><div class="pcp">$140,000</div></div></div><div class="pc"><div class="pci ie"><div class="pcii ie"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Wall Panel</div><div class="pct">Argente Wall Panel, Large</div><div class="pcsu">Unique</div><div class="pcp">$65,000</div></div></div><div class="pc"><div class="pci if"><div class="pcii if"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Chest</div><div class="pct">Patchwork Chest of Drawers, c.1968</div><div class="pcsu">Unique</div><div class="pcp">$48,000</div></div></div><div class="pc"><div class="pci ia"><div class="pcii ia"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Desk</div><div class="pct">Bronze Cityscape Desk &amp; Chair</div><div class="pcsu">Unique</div><div class="pcp">$92,000</div></div></div></div></div><footer class="sftr"><div class="fgrd"><div><div class="fbl">NEWEL</div><p class="fbp">Since 1939 &mdash; 200 Lexington Avenue, New York.</p><div class="fsoc"><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">LinkedIn</a></div></div><div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li><li><a href="#">Fine Art</a></li><li><a href="#">Jewelry</a></li></ul></div><div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li><li><a href="#">Project Boards</a></li></ul></div><div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li><li><a href="#">Appraisals</a></li></ul></div><div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Our History</a></li><li><a href="#">Creators</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span><div class="fll"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer></div>
+<div class="pg" id="pg-about">
+<div class="aboh">
+  <div class="abohl">
+    <div style="position:absolute;top:38px;left:44px;font-family:var(--ss);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--g)">About Newel</div>
+    <p style="font-family:var(--ss);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--g);margin-bottom:16px">Est. 1939 &middot; New York</p>
+    <h1 style="font-family:var(--sd);font-size:clamp(44px,7vw,90px);font-weight:300;line-height:.92;color:var(--w);letter-spacing:-.01em">Eighty-Five<br>Years of <em>the<br>Exceptional</em></h1>
+    <p style="font-family:var(--sf);font-size:17px;font-weight:300;line-height:1.75;color:rgba(255,255,255,.55);margin-top:24px;max-width:420px">Founded in a New York townhouse in 1939, Newel has grown from a family passion for collecting into the world&rsquo;s largest and most respected showroom for antiques, fine art, and decorative objects.</p>
+    <div style="display:flex;gap:14px;margin-top:32px"><a href="#" class="bp">Explore the Collection</a><a href="#" class="bdk">Visit the Showroom</a></div>
+  </div>
+  <div class="abohr"><div class="abohri id"></div></div>
+</div>
+<div class="abst">
+  <div class="absit"><div class="absin">1939</div><div class="absil">Year Founded</div></div>
+  <div class="absit"><div class="absin">40K+</div><div class="absil">Objects in Inventory</div></div>
+  <div class="absit"><div class="absin">5,000+</div><div class="absil">Trade Partners Worldwide</div></div>
+  <div class="absit"><div class="absin">200+</div><div class="absil">Represented Creators</div></div>
+</div>
+<section class="sec">
+  <div style="max-width:680px;margin:0 auto;text-align:center">
+    <span class="sh" style="text-align:center">Our Mission</span>
+    <h2 class="st" style="text-align:center;font-size:clamp(26px,4vw,48px);margin-top:10px">The World&rsquo;s Most <em>Trusted</em><br>Custodian of Exceptional Objects</h2>
+    <p class="sb" style="text-align:center;margin:20px auto 0;max-width:580px">We believe that remarkable objects deserve remarkable stewardship. Every piece we acquire, catalogue, and sell is chosen with one question in mind: does this object carry the weight of time, of craft, of human intention?</p>
+  </div>
+</section>
+<div class="avwrap">
+  <div class="av"><div class="avico">I</div><div class="avt">Uncompromising Discernment</div><div class="avb">Every object in our inventory has been reviewed and approved by our specialist team. We acquire fewer pieces than we decline, and every acquisition is a permanent statement of our standards.</div></div>
+  <div class="av"><div class="avico">II</div><div class="avt">Deep Expertise</div><div class="avb">Our specialists bring decades of combined knowledge across furniture, fine art, jewelry, sculpture, and decorative arts. We research provenance and stand behind every piece we represent.</div></div>
+  <div class="av"><div class="avico">III</div><div class="avt">Relationships First</div><div class="avb">Newel has been built on long-term relationships with collectors, designers, estates, and institutions. We measure our success in decades, not transactions.</div></div>
+</div>
+<section class="sec">
+  <span class="sh">Our Specialists</span>
+  <h2 class="st">The <em>People</em> Behind the Collection</h2>
+  <div class="tgrid">
+    <div class="tcrd"><div class="tci"><div class="tcii ia"></div></div><div class="tcn">Jonathan Newel</div><div class="tcr">Chief Executive &amp; Third-Generation Principal</div></div>
+    <div class="tcrd"><div class="tci"><div class="tcii ic"></div></div><div class="tcn">Catherine Dressler</div><div class="tcr">Director of Acquisitions</div></div>
+    <div class="tcrd"><div class="tci"><div class="tcii ib"></div></div><div class="tcn">Marcus Reid</div><div class="tcr">Senior Furniture Specialist</div></div>
+    <div class="tcrd"><div class="tci"><div class="tcii ie"></div></div><div class="tcn">Sophie Laurent</div><div class="tcr">Head of Trade &amp; Client Relations</div></div>
+  </div>
+  <div style="margin-top:30px;text-align:center"><a href="#" class="bs">View Full Team</a></div>
+</section>
+<section class="sec" style="background:var(--k);padding:72px 56px">
+  <div style="max-width:640px;margin:0 auto;text-align:center">
+    <span style="font-family:var(--ss);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--g);display:block;margin-bottom:16px">Visit Us</span>
+    <h2 style="font-family:var(--sd);font-size:clamp(30px,5vw,60px);font-weight:300;line-height:1;color:var(--w)">Come See Us in <em>New York</em></h2>
+    <p style="font-family:var(--sf);font-size:17px;font-weight:300;line-height:1.75;color:rgba(255,255,255,.55);margin:20px auto;max-width:440px">200 Lexington Avenue, New York, NY 10016. Open Monday&ndash;Friday 9am&ndash;5pm. Appointments recommended for private viewings.</p>
+    <div style="display:flex;gap:14px;justify-content:center;margin-top:26px"><a href="#" class="bp">Book an Appointment</a><a href="#" class="bdk">Get Directions</a></div>
+  </div>
+</section>
+<footer class="sftr"><div class="fgrd"><div><div class="fbl">NEWEL</div><p class="fbp">Since 1939 &mdash; 200 Lexington Avenue, New York.</p><div class="fsoc"><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">LinkedIn</a></div></div><div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li><li><a href="#">Fine Art</a></li><li><a href="#">Jewelry</a></li></ul></div><div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li><li><a href="#">Project Boards</a></li></ul></div><div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li><li><a href="#">Appraisals</a></li></ul></div><div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Our History</a></li><li><a href="#">Creators</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span><div class="fll"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer></div>
+<div class="pg" id="pg-trade">
+<div class="trh">
+  <div class="trhimg ib"></div>
+  <div class="trhcon">
+    <p class="eye">For Interior Designers &amp; Trade Professionals</p>
+    <h1 style="font-family:var(--sd);font-size:clamp(44px,5.5vw,76px);font-weight:300;line-height:.92;letter-spacing:-.01em">Your Partner<br>in <em>Every<br>Project</em></h1>
+    <p style="font-family:var(--sf);font-size:17px;font-weight:300;line-height:1.75;color:var(--km);margin-top:20px;max-width:400px">Newel has partnered with the world&rsquo;s most acclaimed design studios since 1939. Our trade program gives you the tools, access, and specialist support to source at the highest level.</p>
+    <div style="display:flex;gap:14px;margin-top:30px;flex-wrap:wrap"><a href="#tapply" class="bp">Apply for Trade Access</a><a href="#" class="bs">Book a Showroom Visit</a></div>
+  </div>
+</div>
+<section class="sec" style="padding-bottom:0"><span class="sh">What Trade Access Includes</span><h2 class="st" style="margin-bottom:40px">Built for the Way<br><em>Designers Work</em></h2></section>
+<div class="trbgrid">
+  <div class="trb"><div class="trbn">01</div><div class="trbt">Priority New Arrivals</div><div class="trbb">First access to new objects before public listing &mdash; delivered by email based on your preferences.</div></div>
+  <div class="trb"><div class="trbn">02</div><div class="trbt">Dedicated Account Manager</div><div class="trbb">A single point of contact who knows your practice, your clients, and your taste &mdash; available by call, email, and appointment.</div></div>
+  <div class="trb"><div class="trbn">03</div><div class="trbt">Project Boards</div><div class="trbb">Save and organize objects by project, share boards with clients, add notes, and request pricing in bulk from one workspace.</div></div>
+  <div class="trb"><div class="trbn">04</div><div class="trbt">Net Pricing</div><div class="trbb">Qualified trade members receive preferred pricing on purchases above qualifying thresholds. Terms confirmed at account approval.</div></div>
+  <div class="trb"><div class="trbn">05</div><div class="trbt">Specialist Sourcing</div><div class="trbb">Submit sourcing briefs and our acquisitions team will search globally for your exact requirements.</div></div>
+  <div class="trb"><div class="trbn">06</div><div class="trbt">Full Tearsheets &amp; Specs</div><div class="trbb">Detailed condition reports, dimensions, provenance documents, and high-resolution photography formatted for client presentation.</div></div>
+</div>
+<div class="trtsts">
+  <div class="trt"><blockquote class="trtq">When a project calls for something genuinely irreplaceable, Newel is where we start and end.</blockquote><div class="trta">Alexa Hampton</div><div class="trtst">Mark Hampton LLC, New York</div></div>
+  <div class="trt"><blockquote class="trtq">The depth of inventory and the quality of the specialist team is simply unrivaled in the market.</blockquote><div class="trta">Miles Redd</div><div class="trtst">Miles Redd Studio, New York</div></div>
+  <div class="trt"><blockquote class="trtq">Newel has become indispensable to our sourcing process &mdash; they find things that don&rsquo;t exist anywhere else.</blockquote><div class="trta">Timothy Corrigan</div><div class="trtst">Timothy Corrigan Inc., Los Angeles</div></div>
+</div>
+<div class="trapply" id="tapply">
+  <div>
+    <span style="font-family:var(--ss);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--g);display:block;margin-bottom:16px">Apply Now</span>
+    <h2 style="font-family:var(--sd);font-size:clamp(30px,4.5vw,52px);font-weight:300;color:var(--w);line-height:1">Apply for <em>Trade Access</em></h2>
+    <p style="font-family:var(--sf);font-size:16px;font-weight:300;color:rgba(255,255,255,.5);line-height:1.75;margin-top:16px;max-width:360px">Applications reviewed within 1&ndash;2 business days.</p>
+    <div style="margin-top:32px;display:flex;flex-direction:column;gap:0">
+      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3)">Active trade accounts</span><span style="font-family:var(--sf);font-size:15px;font-weight:300;color:rgba(255,255,255,.6)">5,000+</span></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3)">Approval time</span><span style="font-family:var(--sf);font-size:15px;font-weight:300;color:rgba(255,255,255,.6)">1&ndash;2 business days</span></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3)">Annual fee</span><span style="font-family:var(--sf);font-size:15px;font-weight:300;color:rgba(255,255,255,.6)">None</span></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0"><span style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3)">Requirements</span><span style="font-family:var(--sf);font-size:15px;font-weight:300;color:rgba(255,255,255,.6)">License or resale cert.</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="fg2">
+      <div class="fld"><label class="lbl" style="color:rgba(255,255,255,.4)">First Name</label><input class="inp inpd" type="text" placeholder="First"></div>
+      <div class="fld"><label class="lbl" style="color:rgba(255,255,255,.4)">Last Name</label><input class="inp inpd" type="text" placeholder="Last"></div>
+    </div>
+    <div class="fld"><label class="lbl" style="color:rgba(255,255,255,.4)">Firm / Studio Name</label><input class="inp inpd" type="text" placeholder="Studio name"></div>
+    <div class="fld"><label class="lbl" style="color:rgba(255,255,255,.4)">Business Email</label><input class="inp inpd" type="email" placeholder="name@studio.com"></div>
+    <div class="fld"><label class="lbl" style="color:rgba(255,255,255,.4)">Trade License or Resale Certificate</label><input class="inp inpd" type="text" placeholder="License number"></div>
+    <div class="fld"><label class="lbl" style="color:rgba(255,255,255,.4)">Annual Purchasing Volume</label><select class="inp inpd sel"><option>Select range</option><option>Under $25,000</option><option>$25,000 &ndash; $100,000</option><option>$100,000 &ndash; $500,000</option><option>$500,000+</option></select></div>
+    <div class="fld"><label class="lbl" style="color:rgba(255,255,255,.4)">Tell Us About Your Practice</label><textarea class="inp inpd ta" placeholder="Describe your projects and what you typically source&hellip;"></textarea></div>
+    <a href="#" class="bp" style="display:inline-block;margin-top:8px">Submit Application</a>
+  </div>
+</div>
+<footer class="sftr"><div class="fgrd"><div><div class="fbl">NEWEL</div><p class="fbp">Since 1939 &mdash; 200 Lexington Avenue, New York.</p><div class="fsoc"><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">LinkedIn</a></div></div><div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li><li><a href="#">Fine Art</a></li></ul></div><div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li></ul></div><div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li></ul></div><div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span><div class="fll"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer></div>
+<div class="pg" id="pg-estates">
+<div style="background:var(--k);padding:72px 56px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;right:0;width:45%;height:100%;opacity:.12;background:radial-gradient(circle at 60% 40%,var(--g) 0%,transparent 70%)"></div>
+  <div style="max-width:600px;position:relative;z-index:2">
+    <p style="font-family:var(--ss);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--g);margin-bottom:16px">Estates &amp; Consignment</p>
+    <h1 style="font-family:var(--sd);font-size:clamp(44px,7vw,90px);font-weight:300;line-height:.92;color:var(--w);letter-spacing:-.01em">Your Legacy,<br><em>Placed With<br>Expertise</em></h1>
+    <p style="font-family:var(--sf);font-size:18px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.75;margin-top:24px;max-width:440px">Whether settling an estate, refining a collection, or parting with a single significant piece, Newel&rsquo;s specialists bring the depth of knowledge your collection deserves.</p>
+    <div style="display:flex;gap:14px;margin-top:30px"><a href="#cform" class="bp">Begin a Consignment Inquiry</a><a href="#" class="bdk">Request a Valuation</a></div>
+  </div>
+</div>
+<section class="sec" style="padding-bottom:0"><span class="sh">The Process</span><h2 class="st" style="margin-bottom:40px">Four Steps to a <em>Successful</em> Consignment</h2></section>
+<div class="essteps">
+  <div class="esst"><div class="essn">01</div><div class="essti">Complimentary Valuation</div><div class="essb">Our specialists review your objects &mdash; in person or via photographs &mdash; and provide a no-obligation assessment of current market value and placement strategy.</div></div>
+  <div class="esst"><div class="essn">02</div><div class="essti">Expert Cataloguing</div><div class="essb">Each accepted piece is photographed to our editorial standard, researched to establish full provenance, and documented with a detailed condition report.</div></div>
+  <div class="esst"><div class="essn">03</div><div class="essti">Global Market Placement</div><div class="essb">Your objects are presented to 40,000+ registered collectors and 5,000+ trade accounts worldwide, as well as our network of institutional and private buyers.</div></div>
+  <div class="esst"><div class="essn">04</div><div class="essti">Settlement &amp; Reporting</div><div class="essb">Transparent monthly reporting, prompt settlement upon sale, and dedicated support throughout. All rates clearly stated before any agreement is signed.</div></div>
+</div>
+<div class="essp">
+  <div class="esspimg if"></div>
+  <div class="esspc">
+    <span class="sh">What We Accept</span>
+    <h2 class="st">Objects of<br><em>Exceptional Quality</em></h2>
+    <p class="sb" style="margin-top:16px">We specialize in objects with rarity, historical significance, or exceptional craftsmanship:</p>
+    <ul style="list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:0">
+      <li style="font-family:var(--sf);font-size:16px;font-weight:300;color:var(--km);padding:12px 0;border-bottom:1px solid var(--b);display:flex;align-items:center;gap:12px"><span style="color:var(--g)">&#8212;</span>European and American antique furniture</li>
+      <li style="font-family:var(--sf);font-size:16px;font-weight:300;color:var(--km);padding:12px 0;border-bottom:1px solid var(--b);display:flex;align-items:center;gap:12px"><span style="color:var(--g)">&#8212;</span>Fine art &mdash; paintings, works on paper, photography</li>
+      <li style="font-family:var(--sf);font-size:16px;font-weight:300;color:var(--km);padding:12px 0;border-bottom:1px solid var(--b);display:flex;align-items:center;gap:12px"><span style="color:var(--g)">&#8212;</span>Sculpture in all periods and media</li>
+      <li style="font-family:var(--sf);font-size:16px;font-weight:300;color:var(--km);padding:12px 0;border-bottom:1px solid var(--b);display:flex;align-items:center;gap:12px"><span style="color:var(--g)">&#8212;</span>Period jewelry and gem-set objects</li>
+      <li style="font-family:var(--sf);font-size:16px;font-weight:300;color:var(--km);padding:12px 0;display:flex;align-items:center;gap:12px"><span style="color:var(--g)">&#8212;</span>Studio and Mid-Century Modern works</li>
+    </ul>
+    <a href="#cform" class="tl" style="margin-top:24px;display:inline-block">Start Your Inquiry &rarr;</a>
+  </div>
+</div>
+<div class="sec" style="background:var(--crd)" id="cform">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px">
+    <div>
+      <span class="sh">Start an Inquiry</span>
+      <h2 class="st">Tell Us About <em>Your Objects</em></h2>
+      <p class="sb" style="margin-top:16px">All inquiries handled by our specialist team in strict confidence. We respond within two business days with an initial assessment.</p>
+      <div style="margin-top:32px;padding:24px 26px;background:var(--cr);border:1px solid var(--b)">
+        <p style="font-family:var(--sd);font-size:18px;font-weight:300;font-style:italic;color:var(--k);line-height:1.5;margin-bottom:13px">&ldquo;We don&rsquo;t simply sell antiques. We safeguard the stories, the provenance, and the meaning that travel with every exceptional object.&rdquo;</p>
+        <p style="font-family:var(--ss);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--kl)">&mdash; Jonathan Newel, Principal</p>
+      </div>
+    </div>
+    <div style="background:var(--cr);border:1px solid var(--b);padding:36px">
+      <h3 style="font-family:var(--sf);font-size:22px;font-weight:300;margin-bottom:22px">Consignment Inquiry</h3>
+      <div class="fg2">
+        <div class="fld"><label class="lbl" style="color:var(--kl)">First Name</label><input class="inp" type="text" placeholder="First"></div>
+        <div class="fld"><label class="lbl" style="color:var(--kl)">Last Name</label><input class="inp" type="text" placeholder="Last"></div>
+      </div>
+      <div class="fld"><label class="lbl" style="color:var(--kl)">Email</label><input class="inp" type="email" placeholder="your@email.com"></div>
+      <div class="fld"><label class="lbl" style="color:var(--kl)">Object Type(s)</label><select class="inp sel"><option>Select category</option><option>Furniture</option><option>Fine Art</option><option>Jewelry</option><option>Sculpture</option><option>Full Estate</option><option>Other / Multiple</option></select></div>
+      <div class="fld"><label class="lbl" style="color:var(--kl)">Brief Description</label><textarea class="inp ta" placeholder="Period, material, condition&hellip;" style="min-height:72px"></textarea></div>
+      <a href="#" class="bp" style="display:inline-block;margin-top:6px">Submit Inquiry</a>
+    </div>
+  </div>
+</div>
+<footer class="sftr"><div class="fgrd"><div><div class="fbl">NEWEL</div><p class="fbp">Since 1939 &mdash; 200 Lexington Avenue, New York.</p><div class="fsoc"><a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">LinkedIn</a></div></div><div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li><li><a href="#">Fine Art</a></li></ul></div><div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li></ul></div><div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li></ul></div><div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span><div class="fll"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer></div>
+<div class="pg" id="pg-creators">
+<div class="cdh">
+  <div>
+    <p class="eye">Creators</p>
+    <h1 style="font-family:var(--sd);font-size:clamp(44px,6vw,82px);font-weight:300;line-height:.92">Artists &amp;<br><em>Makers</em></h1>
+    <p style="font-family:var(--sf);font-size:16px;font-weight:300;color:var(--km);margin-top:11px;max-width:380px">200+ artists and designers represented &mdash; from Baroque masters to Studio and Contemporary creators.</p>
+  </div>
+  <input style="border:none;border-bottom:1px solid var(--b);padding:8px 0;font-family:var(--sf);font-size:16px;background:transparent;outline:none;caret-color:var(--g);width:210px;color:var(--k)" type="text" placeholder="Search by name&hellip;">
+</div>
+<div class="alflt">
+  <button class="abtn on">All</button>
+  <button class="abtn">A</button><button class="abtn">B</button><button class="abtn">C</button><button class="abtn">D</button>
+  <button class="abtn">E</button><button class="abtn">F</button><button class="abtn">G</button><button class="abtn">H</button>
+  <button class="abtn">I</button><button class="abtn">J</button><button class="abtn">K</button><button class="abtn">L</button>
+  <button class="abtn">M</button><button class="abtn">N</button><button class="abtn">O</button><button class="abtn">P</button>
+  <button class="abtn">R</button><button class="abtn">S</button><button class="abtn">T</button><button class="abtn">V</button>
+  <button class="abtn">W</button><button class="abtn">Y</button>
+</div>
+<div style="display:flex;gap:0;padding:0 56px;border-bottom:1px solid var(--b)">
+  <button style="font-family:var(--ss);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:14px 17px;border:none;background:none;cursor:pointer;border-bottom:2px solid var(--g);color:var(--k)">All Creators</button>
+  <button style="font-family:var(--ss);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:14px 17px;border:none;background:none;cursor:pointer;color:var(--kl)">Artists</button>
+  <button style="font-family:var(--ss);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:14px 17px;border:none;background:none;cursor:pointer;color:var(--kl)">Designers</button>
+  <button style="font-family:var(--ss);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:14px 17px;border:none;background:none;cursor:pointer;color:var(--kl)">Makers</button>
+  <button style="font-family:var(--ss);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:14px 17px;border:none;background:none;cursor:pointer;color:var(--kl)">Studios</button>
+</div>
+<div class="cdgrid">
+<div class="cdc" onclick="showPage('artist')"><div class="cdci"><div class="cdcii ia"></div><div class="cdcov"></div><div class="cdcinfo"><div class="cdcn">Paul Evans</div><div class="cdct">Studio Furniture &middot; USA</div></div></div><div class="cdcblw"><div class="cdcbn">Paul Evans</div><div class="cdcbt">Studio Furniture &middot; USA</div><div class="cdcbc">31 works available</div></div></div><div class="cdc"><div class="cdci"><div class="cdcii ib"></div><div class="cdcov"></div><div class="cdcinfo"><div class="cdcn">Jean Prouv&eacute;</div><div class="cdct">Industrial Design &middot; France</div></div></div><div class="cdcblw"><div class="cdcbn">Jean Prouv&eacute;</div><div class="cdcbt">Industrial Design &middot; France</div><div class="cdcbc">47 works available</div></div></div><div class="cdc"><div class="cdci"><div class="cdcii ic"></div><div class="cdcov"></div><div class="cdcinfo"><div class="cdcn">Line Vautrin</div><div class="cdct">Sculptor &middot; France</div></div></div><div class="cdcblw"><div class="cdcbn">Line Vautrin</div><div class="cdcbt">Sculptor &middot; France</div><div class="cdcbc">22 works available</div></div></div><div class="cdc"><div class="cdci"><div class="cdcii id"></div><div class="cdcov"></div><div class="cdcinfo"><div class="cdcn">T.H. Robsjohn-Gibbings</div><div class="cdct">Furniture Designer &middot; UK/USA</div></div></div><div class="cdcblw"><div class="cdcbn">T.H. Robsjohn-Gibbings</div><div class="cdcbt">Furniture Designer &middot; UK/USA</div><div class="cdcbc">18 works available</div></div></div><div class="cdc"><div class="cdci"><div class="cdcii ie"></div><div class="cdcov"></div><div class="cdcinfo"><div class="cdcn">Vladimir Kagan</div><div class="cdct">Furniture Design &middot; USA</div></div></div><div class="cdcblw"><div class="cdcbn">Vladimir Kagan</div><div class="cdcbt">Furniture Design &middot; USA</div><div class="cdcbc">26 works available</div></div></div><div class="cdc"><div class="cdci"><div class="cdcii if"></div><div class="cdcov"></div><div class="cdcinfo"><div class="cdcn">Serge Roche</div><div class="cdct">Decorator &middot; France</div></div></div><div class="cdcblw"><div class="cdcbn">Serge Roche</div><div class="cdcbt">Decorator &middot; France</div><div class="cdcbc">14 works available</div></div></div><div class="cdc"><div class="cdci"><div class="cdcii ig"></div><div class="cdcov"></div><div class="cdcinfo"><div class="cdcn">Russel Wright</div><div class="cdct">Industrial Designer &middot; USA</div></div></div><div class="cdcblw"><div class="cdcbn">Russel Wright</div><div class="cdcbt">Industrial Designer &middot; USA</div><div class="cdcbc">11 works available</div></div></div><div class="cdc"><div class="cdci"><div class="cdcii ia"></div><div class="cdcov"></div><div class="cdcinfo"><div class="cdcn">Dorothy Draper</div><div class="cdct">Interior Design &middot; USA</div></div></div><div class="cdcblw"><div class="cdcbn">Dorothy Draper</div><div class="cdcbt">Interior Design &middot; USA</div><div class="cdcbc">9 works available</div></div></div></div><div style="text-align:center;padding:32px;border-top:1px solid var(--b)"><a href="#" class="bs">Load More &mdash; 168 Creators Total</a></div><footer class="sftr"><div class="fgrd"><div><div class="fbl">NEWEL</div><p class="fbp">Since 1939 &mdash; 200 Lexington Avenue, New York.</p><div class="fsoc"><a href="#">Instagram</a><a href="#">Pinterest</a></div></div><div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li><li><a href="#">Fine Art</a></li></ul></div><div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li></ul></div><div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li></ul></div><div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span><div class="fll"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer></div>
+<div class="pg" id="pg-artist">
+<div class="arth">
+  <div class="arthv ib"></div>
+  <div class="arthc">
+    <div style="margin-bottom:auto">
+      <button onclick="showPage('creators')" style="font-family:var(--ss);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--kl);display:flex;align-items:center;gap:8px;margin-bottom:24px;background:none;border:none;cursor:pointer">&larr; All Creators</button>
+      <span style="font-family:var(--ss);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gd);display:block;margin-bottom:13px">Studio Furniture &middot; United States</span>
+      <h1 style="font-family:var(--sd);font-size:clamp(52px,7vw,90px);font-weight:300;line-height:.88;color:var(--k)">Paul<br><em>Evans</em></h1>
+      <p style="font-family:var(--sf);font-size:16px;font-weight:300;color:var(--kl);margin-top:11px;font-style:italic">1931 &ndash; 1987 &middot; New Hope, Pennsylvania</p>
+    </div>
+    <div style="display:flex;gap:24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--b)">
+      <div><div style="font-family:var(--sf);font-size:32px;font-weight:300;color:var(--gd)">31</div><div style="font-family:var(--ss);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--kl);margin-top:4px">Works Available</div></div>
+      <div style="width:1px;background:var(--b)"></div>
+      <div><div style="font-family:var(--sf);font-size:32px;font-weight:300;color:var(--gd)">8</div><div style="font-family:var(--ss);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--kl);margin-top:4px">Museum Collections</div></div>
+      <div style="width:1px;background:var(--b)"></div>
+      <div><div style="font-family:var(--sf);font-size:32px;font-weight:300;color:var(--gd)">1955</div><div style="font-family:var(--ss);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--kl);margin-top:4px">Active From</div></div>
+    </div>
+  </div>
+</div>
+<section class="sec" style="background:var(--crd)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px">
+    <div>
+      <span class="sh">Biography</span>
+      <h2 class="st" style="font-size:clamp(22px,2.8vw,34px)">The Sculptor<br>Who Built <em>Furniture</em></h2>
+      <div style="font-family:var(--sf);font-size:17px;font-weight:300;line-height:1.8;color:var(--km);margin-top:20px">Paul Evans (1931&ndash;1987) studied at Cranbrook Academy of Art before establishing his New Hope, Pennsylvania studio in the mid-1950s. His work defied conventional categories &mdash; each piece was simultaneously a sculpture, a functional object, and an architectural intervention.</div>
+      <div style="font-family:var(--sf);font-size:17px;font-weight:300;line-height:1.8;color:var(--km);margin-top:13px">Evans worked primarily in welded and torch-cut steel, bronze, and aluminum, developing interconnected bodies of work: Cityscape, Sculpted Bronze, Patchwork, Directional, and Argente. His pieces were often commissioned site-specifically and fabricated as unique works.</div>
+      <div style="font-family:var(--sf);font-size:17px;font-weight:300;line-height:1.8;color:var(--km);margin-top:13px">Today, Evans&rsquo;s work is held in collections at the Smithsonian American Art Museum, the Brooklyn Museum, the Yale University Art Gallery, and leading private collections worldwide.</div>
+    </div>
+    <div>
+      <span class="sh">Represented Works at Newel</span>
+      <div style="display:flex;flex-direction:column;gap:0;margin-top:16px">
+        <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--b)"><span style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--kl)">Current Inventory</span><span style="font-family:var(--sf);font-size:15px;font-weight:300">31 pieces</span></div>
+        <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--b)"><span style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--kl)">Price Range</span><span style="font-family:var(--sf);font-size:15px;font-weight:300">$24,000 &ndash; $320,000</span></div>
+        <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--b)"><span style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--kl)">Primary Media</span><span style="font-family:var(--sf);font-size:15px;font-weight:300">Welded steel, bronze</span></div>
+        <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--b)"><span style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--kl)">Key Series</span><span style="font-family:var(--sf);font-size:15px;font-weight:300">Cityscape, Patchwork</span></div>
+        <div style="display:flex;justify-content:space-between;padding:12px 0"><span style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--kl)">Catalogue Raisonn&eacute;</span><span style="font-family:var(--sf);font-size:15px;font-weight:300">Published 2018</span></div>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:12px"><a href="#" class="bp">Browse All Works</a><a href="#" class="bs">Inquire About Sourcing</a></div>
+    </div>
+  </div>
+</section>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;padding:56px 56px 24px;border-bottom:1px solid var(--b)">
+  <div><span class="sh">Available Works</span><h2 class="st" style="font-size:clamp(22px,3vw,34px)">31 Objects <em>Currently Available</em></h2></div>
+  <a href="#" class="tl">View All</a>
+</div>
+<div class="artwg">
+<div class="pc" onclick="showPage('pdpart')"><div class="pci ic"><div class="pcii ic"></div><div class="pcbg pcbg-o">Unique</div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Cabinet</div><div class="pct">Sculpted Bronze Cityscape Cabinet, c.1972</div><div class="pcsu">Unique</div><div class="pcp">$185,000</div></div></div><div class="pc"><div class="pci id"><div class="pcii id"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Table</div><div class="pct">Sculpted Bronze Dining Table, c.1969</div><div class="pcsu">Unique</div><div class="pcp">$140,000</div></div></div><div class="pc"><div class="pci ie"><div class="pcii ie"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Wall Panel</div><div class="pct">Argente Wall Panel, Large</div><div class="pcsu">Unique</div><div class="pcp">$65,000</div></div></div><div class="pc"><div class="pci if"><div class="pcii if"></div><div class="pcst"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="1.2"/></svg></div></div><div class="pcb"><div class="pccat">Chest</div><div class="pct">Patchwork Chest of Drawers, c.1968</div><div class="pcsu">Unique</div><div class="pcp">$48,000</div></div></div></div><footer class="sftr"><div class="fgrd"><div><div class="fbl">NEWEL</div><p class="fbp">Since 1939 &mdash; 200 Lexington Avenue, New York.</p><div class="fsoc"><a href="#">Instagram</a><a href="#">Pinterest</a></div></div><div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li><li><a href="#">Fine Art</a></li></ul></div><div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li></ul></div><div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li></ul></div><div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span><div class="fll"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer></div>
+<div class="pg" id="pg-account">
+<div style="border-bottom:1px solid var(--b);padding:20px 56px;background:var(--crd);display:flex;justify-content:space-between;align-items:center">
+  <div style="font-family:var(--ss);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--kl)">My Account</div>
+  <a href="#" class="tl" style="font-size:9px">Sign Out</a>
+</div>
+<div class="accl">
+  <div class="accsb">
+    <div style="display:flex;align-items:center;gap:13px;padding-bottom:20px;border-bottom:1px solid var(--b)">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--gp);display:flex;align-items:center;justify-content:center;font-family:var(--sf);font-size:18px;font-weight:300;color:var(--gd);flex-shrink:0">SL</div>
+      <div><div style="font-family:var(--sf);font-size:16px;font-weight:300">Sophie Laurent</div><div style="font-family:var(--ss);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gd);margin-top:3px">Trade Member</div></div>
+    </div>
+    <ul class="accnav">
+      <li><a href="#" class="on">Dashboard</a></li>
+      <li><a href="#" onclick="showPage('projects')">My Projects</a></li>
+      <li><a href="#">Saved Items</a></li>
+      <li><a href="#">Orders &amp; Inquiries</a></li>
+      <li><a href="#">Trade Status</a></li>
+      <li><a href="#">Profile &amp; Addresses</a></li>
+      <li><a href="#">Notifications</a></li>
+      <li><a href="#">Contact My Advisor</a></li>
+    </ul>
+  </div>
+  <div class="accm">
+    <div class="acchdr">
+      <div>
+        <div class="accgr">Good afternoon,<br><em>Sophie</em></div>
+        <p style="font-family:var(--sf);font-size:15px;font-weight:300;color:var(--km);margin-top:8px">Your advisor is <strong style="font-weight:400">Marcus Reid</strong> &mdash; <a href="#" style="color:var(--gd);border-bottom:1px solid var(--gp)">Send a message</a></p>
+      </div>
+      <div class="accst">Trade Member &mdash; Active</div>
+    </div>
+    <div class="accc2">
+      <div class="accc" onclick="showPage('projects')"><div class="accnum">4</div><div class="acclbl">Active Projects</div><div class="accsub">Last activity: 2 days ago</div></div>
+      <div class="accc"><div class="accnum">23</div><div class="acclbl">Saved Objects</div><div class="accsub">Across all projects</div></div>
+      <div class="accc"><div class="accnum">7</div><div class="acclbl">Open Inquiries</div><div class="accsub">3 awaiting response</div></div>
+    </div>
+    <div style="margin-bottom:40px">
+      <h3 style="font-family:var(--sf);font-size:20px;font-weight:300;margin-bottom:18px">Recent Orders &amp; Inquiries</h3>
+      <table class="otbl">
+        <thead><tr><th>Object</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Louis XV Fauteuil, Pair &mdash; NWL-F-22814</td><td>Apr 14, 2026</td><td>$18,500</td><td><span class="ost ost-d">Delivered</span></td><td><a href="#" style="font-family:var(--ss);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)">View &rarr;</a></td></tr>
+          <tr><td>Murano Chandelier Pair &mdash; NWL-L-19204</td><td>Mar 28, 2026</td><td>$24,000</td><td><span class="ost ost-i">Inquiry Open</span></td><td><a href="#" style="font-family:var(--ss);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)">View &rarr;</a></td></tr>
+          <tr><td>Art Deco Bronze Figure &mdash; NWL-S-08816</td><td>Mar 10, 2026</td><td>$12,000</td><td><span class="ost ost-d">Delivered</span></td><td><a href="#" style="font-family:var(--ss);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)">View &rarr;</a></td></tr>
+          <tr><td>Paul Evans Cityscape Cabinet &mdash; NWL-A-31104</td><td>Mar 2, 2026</td><td>$185,000</td><td><span class="ost ost-i">Awaiting Response</span></td><td><a href="#" style="font-family:var(--ss);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)">View &rarr;</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="background:var(--crd);border:1px solid var(--b);padding:22px 26px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap">
+        <div><div style="font-family:var(--ss);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gd);margin-bottom:8px">New Arrivals Alert</div><h4 style="font-family:var(--sf);font-size:18px;font-weight:300">14 new objects matching your preferences</h4><p style="font-family:var(--sf);font-size:14px;font-weight:300;color:var(--km);margin-top:6px">French furniture, 18th century &middot; Studio furniture &middot; Lighting &middot; Sculpture</p></div>
+        <a href="#" class="bp" style="flex-shrink:0">View New Arrivals</a>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="sftr"><div class="fgrd"><div><div class="fbl">NEWEL</div><p class="fbp">Since 1939 &mdash; 200 Lexington Avenue, New York.</p><div class="fsoc"><a href="#">Instagram</a><a href="#">Pinterest</a></div></div><div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li><li><a href="#">Fine Art</a></li></ul></div><div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li></ul></div><div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li></ul></div><div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span><div class="fll"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer></div>
+<div class="pg" id="pg-projects">
+<div class="pjhdr">
+  <div><span class="sh">My Projects</span><h1 style="font-family:var(--sd);font-size:clamp(30px,5vw,60px);font-weight:300;line-height:1;margin-top:4px">Project <em>Boards</em></h1></div>
+  <div style="display:flex;gap:10px;align-items:center"><a href="#" class="bs">Share All Boards</a><a href="#" class="bp">+ New Project</a></div>
+</div>
+<div class="pjgrid">
+  <div class="pjcard" onclick="showPD()">
+    <div class="pjimgs">
+      <div class="pjimg"><div class="pjimgi ia"></div></div>
+      <div class="pjimg"><div class="pjimgi ib"></div></div>
+      <div class="pjimg"><div class="pjimgi ic"></div></div>
+      <div class="pjimg"><div class="pjimgi id"></div></div>
+    </div>
+    <div class="pjcb"><div class="pjcn">5th Avenue Penthouse</div><div class="pjcc">Schneider Residence &middot; New York</div><div class="pjcm"><span class="pjcmi">12 objects</span><span class="pjcs">Active</span></div></div>
+  </div>
+  <div class="pjcard">
+    <div class="pjimgs">
+      <div class="pjimg"><div class="pjimgi ie"></div></div>
+      <div class="pjimg"><div class="pjimgi if"></div></div>
+      <div class="pjimg"><div class="pjimgi ig"></div></div>
+      <div class="pjimg"><div class="pjimgi ia"></div></div>
+    </div>
+    <div class="pjcb"><div class="pjcn">Hamptons Residence</div><div class="pjcc">Worthington Estate &middot; East Hampton</div><div class="pjcm"><span class="pjcmi">7 objects</span><span class="pjcs">Active</span></div></div>
+  </div>
+  <div class="pjcard">
+    <div class="pjimgs">
+      <div class="pjimg"><div class="pjimgi ib"></div></div>
+      <div class="pjimg"><div class="pjimgi ic"></div></div>
+      <div style="display:flex;align-items:center;justify-content:center;background:var(--crd);font-family:var(--sf);font-size:20px;font-weight:300;color:var(--kl)">+4</div>
+      <div class="pjimg"><div class="pjimgi id"></div></div>
+    </div>
+    <div class="pjcb"><div class="pjcn">Paris Pied-&agrave;-Terre</div><div class="pjcc">Marchand Residence &middot; Paris</div><div class="pjcm"><span class="pjcmi">6 objects</span><span class="pjcs" style="border-color:var(--kl);color:var(--kl)">Pending</span></div></div>
+  </div>
+  <div class="pjnew">
+    <div style="font-size:36px;color:var(--gp);margin-bottom:9px;line-height:1">+</div>
+    <div style="font-family:var(--ss);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--kl)">Create New Project</div>
+  </div>
+</div>
+<div class="pjdetail" id="pjdetail">
+  <div class="pjdhdr">
+    <div>
+      <button onclick="hidePD()" style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--kl);background:none;border:none;cursor:pointer;margin-bottom:13px;display:block">&larr; Back to Projects</button>
+      <h2 style="font-family:var(--sd);font-size:clamp(26px,4vw,48px);font-weight:300;line-height:1">5th Avenue <em>Penthouse</em></h2>
+      <p style="font-family:var(--sf);font-size:15px;font-weight:300;font-style:italic;color:var(--kl);margin-top:6px">Schneider Residence, New York &middot; 12 objects &middot; Updated 2 days ago</p>
+    </div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap"><a href="#" class="bs">Share with Client</a><a href="#" class="bs">Request Pricing</a><a href="#" class="bp">+ Add Objects</a></div>
+  </div>
+  <div class="pjdg">
+    <div class="picard"><div class="piimg"><div class="piimgi ia"></div></div><div class="pib"><div class="pin">Louis XV Fauteuil Pair</div><div class="pip">$18,500</div><div class="pinote">Living room &middot; Approved</div></div><div class="pirm">&times;</div></div>
+    <div class="picard"><div class="piimg"><div class="piimgi ib"></div></div><div class="pib"><div class="pin">Murano Glass Chandelier</div><div class="pip">$24,000</div><div class="pinote">Dining room &middot; Inquiry open</div></div><div class="pirm">&times;</div></div>
+    <div class="picard"><div class="piimg"><div class="piimgi ic"></div></div><div class="pib"><div class="pin">Ormolu Bronze Commode</div><div class="pip">$44,000</div><div class="pinote">Master bedroom</div></div><div class="pirm">&times;</div></div>
+    <div class="picard"><div class="piimg"><div class="piimgi id"></div></div><div class="pib"><div class="pin">Paul Evans Cityscape Cabinet</div><div class="pip">$185,000</div><div class="pinote">Library &middot; Awaiting approval</div></div><div class="pirm">&times;</div></div>
+  </div>
+</div>
+<footer class="sftr"><div class="fgrd"><div><div class="fbl">NEWEL</div><p class="fbp">Since 1939 &mdash; 200 Lexington Avenue, New York.</p><div class="fsoc"><a href="#">Instagram</a><a href="#">Pinterest</a></div></div><div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li><li><a href="#">Fine Art</a></li></ul></div><div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li></ul></div><div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li></ul></div><div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span><div class="fll"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer></div>
+<div class="pg" id="pg-contact">
+<div style="padding:56px 56px 0"><span class="eye">Contact Us</span><h1 style="font-family:var(--sd);font-size:clamp(44px,6vw,76px);font-weight:300;line-height:.92">How Can We<br><em>Help?</em></h1></div>
+<div class="ctsp" style="margin-top:32px">
+  <div class="ctsc"><div class="ctscico">&rarr;</div><div class="ctscti">Object Inquiry</div><div class="ctsctxt">Questions about condition, provenance, dimensions, availability, or pricing on a specific piece.</div></div>
+  <div class="ctsc"><div class="ctscico">&rarr;</div><div class="ctscti">Trade &amp; Project Support</div><div class="ctsctxt">Connect with a trade specialist, book a showroom visit, or discuss a sourcing brief for a current project.</div></div>
+  <div class="ctsc"><div class="ctscico">&rarr;</div><div class="ctscti">Estates &amp; Consignment</div><div class="ctsctxt">Begin a consignment inquiry, request a valuation, or discuss the placement of an estate collection.</div></div>
+</div>
+<div class="ctl" style="margin-top:1px">
+  <div class="ctinfo">
+    <div>
+      <div style="font-family:var(--sd);font-size:clamp(28px,4vw,48px);font-weight:300;color:var(--w);line-height:1;margin-bottom:32px"><em>Visit, Call,<br>or Write</em></div>
+      <div style="margin-bottom:28px">
+        <div class="ctoname">Newel Showroom</div>
+        <div class="ctoaddr">200 Lexington Avenue<br>New York, NY 10016<br>United States</div>
+        <div class="ctohrs">Monday &ndash; Friday, 9:00 am &ndash; 5:00 pm<br>Appointments recommended</div>
+      </div>
+      <ul class="ctlinks">
+        <li><a href="tel:+12129441530"><span class="ctltp">Phone</span>+1 (212) 944-1530</a></li>
+        <li><a href="mailto:info@newel.com"><span class="ctltp">Email</span>info@newel.com</a></li>
+        <li><a href="mailto:trade@newel.com"><span class="ctltp">Trade</span>trade@newel.com</a></li>
+        <li><a href="mailto:estates@newel.com"><span class="ctltp">Estates</span>estates@newel.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-family:var(--ss);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:13px">Follow Newel</div>
+      <div style="display:flex;gap:14px">
+        <a href="#" style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35)">Instagram</a>
+        <a href="#" style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35)">Pinterest</a>
+        <a href="#" style="font-family:var(--ss);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35)">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="ctfw">
+    <span class="sh">Send a Message</span>
+    <h2 class="st" style="font-size:clamp(22px,3vw,34px);margin-bottom:28px">Get in <em>Touch</em></h2>
+    <div class="fld"><label class="lbl" style="color:var(--kl)">Subject</label><select class="inp sel"><option>Object Inquiry</option><option>Trade Inquiry</option><option>Estates / Consignment</option><option>General</option><option>Media / Press</option></select></div>
+    <div class="fg2">
+      <div class="fld"><label class="lbl" style="color:var(--kl)">First Name</label><input class="inp" type="text" placeholder="First"></div>
+      <div class="fld"><label class="lbl" style="color:var(--kl)">Last Name</label><input class="inp" type="text" placeholder="Last"></div>
+    </div>
+    <div class="fld"><label class="lbl" style="color:var(--kl)">Email</label><input class="inp" type="email" placeholder="your@email.com"></div>
+    <div class="fld"><label class="lbl" style="color:var(--kl)">Message</label><textarea class="inp ta" placeholder="How can we help?"></textarea></div>
+    <div style="margin-top:8px;display:flex;align-items:center;gap:16px">
+      <a href="#" class="bp">Send Message</a>
+      <p style="font-family:var(--sf);font-size:14px;font-weight:300;font-style:italic;color:var(--kl)">We reply within one business day.</p>
+    </div>
+  </div>
+</div>
+<footer class="sftr"><div class="fgrd"><div><div class="fbl">NEWEL</div><p class="fbp">Since 1939 &mdash; 200 Lexington Avenue, New York.</p></div><div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li><li><a href="#">Fine Art</a></li></ul></div><div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li></ul></div><div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li></ul></div><div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span><div class="fll"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer></div>
+<div class="pg" id="pg-become">
+<div class="bah">
+  <div style="max-width:640px;padding-bottom:64px;position:relative;z-index:2">
+    <span style="font-family:var(--ss);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--g);display:block;margin-bottom:16px">Become a Newel Artist</span>
+    <h1 style="font-family:var(--sd);font-size:clamp(44px,7vw,90px);font-weight:300;line-height:.92;color:var(--w);letter-spacing:-.01em">Show Your Work<br>to the <em>World&rsquo;s<br>Finest</em> Clients</h1>
+    <p style="font-family:var(--sf);font-size:17px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.75;margin-top:20px;max-width:480px">Newel represents 200+ artists and designers before an audience of 5,000+ trade professionals and 40,000+ registered collectors. We partner selectively with creators whose work meets our standard for exceptional craft, originality, and enduring quality.</p>
+  </div>
+</div>
+<section class="sec" style="padding-bottom:0"><span class="sh">Who We Work With</span><h2 class="st" style="margin-bottom:40px">Our Selection <em>Criteria</em></h2></section>
+<div class="bac2">
+  <div class="bac"><div class="bacico">I</div><div class="bacti">Exceptional Craft</div><div class="bacb">We look for work demonstrating mastery of a technique or medium &mdash; whether traditional or contemporary. Quality of execution is paramount.</div></div>
+  <div class="bac"><div class="bacico">II</div><div class="bacti">Collectible Intent</div><div class="bacb">The work should be made to last &mdash; built with an understanding that it may be owned, treasured, and passed on for generations. We prioritize limited and one-of-a-kind production.</div></div>
+  <div class="bac"><div class="bacico">III</div><div class="bacti">Design Audience Fit</div><div class="bacb">We consider whether the work speaks to the needs of interior designers, architects, and collectors sourcing for high-end residential and commercial projects.</div></div>
+</div>
+<div class="baform">
+  <div>
+    <span class="sh">Apply Now</span>
+    <h2 class="st" style="font-size:clamp(26px,3.5vw,44px)">Submit a <em>Representation Inquiry</em></h2>
+    <p class="sb" style="margin-top:16px">Applications reviewed on a rolling basis. We respond to all inquiries, though we are only able to proceed with a small number of new relationships each year.</p>
+    <div style="margin-top:28px;display:flex;flex-direction:column;gap:0">
+      <div style="font-family:var(--sf);font-size:16px;font-weight:300;color:var(--km);padding:13px 0;border-bottom:1px solid var(--b);display:flex;align-items:center;gap:12px"><span style="color:var(--g)">&#8212;</span>Review within 4&ndash;6 weeks of submission</div>
+      <div style="font-family:var(--sf);font-size:16px;font-weight:300;color:var(--km);padding:13px 0;border-bottom:1px solid var(--b);display:flex;align-items:center;gap:12px"><span style="color:var(--g)">&#8212;</span>Invited artists receive a studio visit or virtual review</div>
+      <div style="font-family:var(--sf);font-size:16px;font-weight:300;color:var(--km);padding:13px 0;border-bottom:1px solid var(--b);display:flex;align-items:center;gap:12px"><span style="color:var(--g)">&#8212;</span>No submission fee &mdash; all materials handled in confidence</div>
+      <div style="font-family:var(--sf);font-size:16px;font-weight:300;color:var(--km);padding:13px 0;display:flex;align-items:center;gap:12px"><span style="color:var(--g)">&#8212;</span>Representation agreements are bespoke to each creator</div>
+    </div>
+  </div>
+  <div>
+    <div class="fld"><label class="lbl" style="color:var(--kl)">Artist / Studio Name</label><input class="inp" type="text" placeholder="Full name or studio name"></div>
+    <div class="fld"><label class="lbl" style="color:var(--kl)">Email</label><input class="inp" type="email" placeholder="your@studio.com"></div>
+    <div class="fld"><label class="lbl" style="color:var(--kl)">Primary Medium / Discipline</label><select class="inp sel"><option>Select discipline</option><option>Furniture / Cabinetmaking</option><option>Sculpture</option><option>Jewelry</option><option>Ceramics / Porcelain</option><option>Painting / Works on Paper</option><option>Glass</option><option>Textile / Fiber</option><option>Mixed Media</option></select></div>
+    <div class="fld"><label class="lbl" style="color:var(--kl)">Website or Portfolio URL</label><input class="inp" type="url" placeholder="https://yourstudio.com"></div>
+    <div class="fld"><label class="lbl" style="color:var(--kl)">Brief Statement of Practice</label><textarea class="inp ta" placeholder="Describe your practice, typical price range, edition sizes, and what makes your work distinctive&hellip;"></textarea></div>
+    <div class="fld"><label class="lbl" style="color:var(--kl)">Upload Images (up to 10)</label><div style="border:1px dashed var(--b);padding:26px;text-align:center;cursor:pointer"><p style="font-family:var(--sf);font-size:15px;font-weight:300;color:var(--kl)">Drag &amp; drop or <span style="color:var(--gd);border-bottom:1px solid var(--gp)">browse files</span></p><p style="font-family:var(--ss);font-size:9px;letter-spacing:.14em;color:var(--kl);margin-top:5px">JPG, PNG up to 10MB each</p></div></div>
+    <a href="#" class="bp" style="display:inline-block;margin-top:8px">Submit Application</a>
+  </div>
+</div>
+<footer class="sftr"><div class="fgrd"><div><div class="fbl">NEWEL</div><p class="fbp">Since 1939 &mdash; 200 Lexington Avenue, New York.</p></div><div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li><li><a href="#">Fine Art</a></li></ul></div><div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li></ul></div><div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li></ul></div><div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span><div class="fll"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer></div>
+<div class="pg" id="pg-faq">
+<div style="padding:56px 56px;border-bottom:1px solid var(--b)">
+  <span class="eye">FAQ</span>
+  <h1 style="font-family:var(--sd);font-size:clamp(44px,6vw,76px);font-weight:300;line-height:.92">Frequently Asked <em>Questions</em></h1>
+</div>
+<div class="faql">
+  <nav class="faqnav">
+    <ul class="faqnl">
+      <li><a href="#fq1" class="on">Buying &amp; Checkout</a></li>
+      <li><a href="#fq2">Shipping &amp; Delivery</a></li>
+      <li><a href="#fq3">Condition &amp; Authenticity</a></li>
+      <li><a href="#fq4">Trade Program</a></li>
+      <li><a href="#fq5">Estates &amp; Consignment</a></li>
+      <li><a href="#fq6">Returns &amp; Policy</a></li>
+    </ul>
+  </nav>
+  <div>
+    <div class="faqg" id="fq1"><h2 class="faqgt">Buying &amp; Checkout</h2>
+<div class="faqi on"><div class="faqq" onclick="toggleFaq(this)">How do I purchase an object from Newel?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">Many objects can be purchased directly online. For one-of-a-kind or high-value pieces, we recommend completing an inquiry first &mdash; our specialists will confirm availability, share a condition report, and arrange viewing before purchase confirmation. For trade purchases, your account manager handles the transaction directly.</div></div></div><div class="faqi"><div class="faqq" onclick="toggleFaq(this)">Can I reserve an object while I consider it?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">We can place a courtesy hold on most objects for qualified trade clients. Holds are typically granted for 5&ndash;7 business days. Contact your account manager or our specialist team to request a hold.</div></div></div><div class="faqi"><div class="faqq" onclick="toggleFaq(this)">What payment methods do you accept?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">We accept major credit cards, wire transfer, and ACH for domestic US transactions. Payment installment plans can be arranged for qualified purchases above $25,000 &mdash; please inquire for terms.</div></div></div><div class="faqi"><div class="faqq" onclick="toggleFaq(this)">Is sales tax charged on purchases?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">Sales tax is charged on purchases shipped within New York State. Trade clients with a valid NY resale certificate are exempt. No sales tax is charged on orders shipped outside New York. International buyers are responsible for applicable duties and import taxes.</div></div></div></div><div class="faqg" id="fq2"><h2 class="faqgt">Shipping &amp; Delivery</h2><div class="faqi on"><div class="faqq" onclick="toggleFaq(this)">How do you ship large antique furniture?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">All furniture and large objects are shipped via specialized fine art and antique freight carriers using custom crating and climate-controlled transport. White-glove delivery &mdash; including room placement, unpacking, and debris removal &mdash; is available for all domestic and international orders.</div></div></div><div class="faqi"><div class="faqq" onclick="toggleFaq(this)">Do you ship internationally?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">Yes. We ship worldwide with extensive experience coordinating international logistics for high-value antiques. CITES documentation is provided for applicable objects. The buyer is responsible for duties and import taxes at destination.</div></div></div><div class="faqi"><div class="faqq" onclick="toggleFaq(this)">Is insurance included during shipping?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">All shipments are insured for full declared value during transit. We document the condition of each object photographically before crating, and a condition report accompanies every shipment.</div></div></div></div><div class="faqg" id="fq3"><h2 class="faqgt">Condition &amp; Authenticity</h2><div class="faqi on"><div class="faqq" onclick="toggleFaq(this)">How do you authenticate antiques?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">All antiques and attributed works are reviewed by our specialist team. We research provenance, consult auction records, reference academic literature, and where appropriate engage external authentication experts. Full documentation accompanies any piece where attribution is significant.</div></div></div><div class="faqi"><div class="faqq" onclick="toggleFaq(this)">Can I request a detailed condition report before purchase?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">Yes. Full condition reports are available for any object &mdash; contact our specialist team or use the &ldquo;Request Condition Report&rdquo; button on any product page. Reports include written assessment, macro photography, and structural notes.</div></div></div></div><div class="faqg" id="fq4"><h2 class="faqgt">Trade Program</h2><div class="faqi on"><div class="faqq" onclick="toggleFaq(this)">Who qualifies for trade access?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">Our program is open to licensed interior designers, architects, decorators, set designers, and other design professionals who can provide a valid trade license or resale certificate. We also accept applications from accredited art advisors, estate professionals, and institutional buyers.</div></div></div><div class="faqi"><div class="faqq" onclick="toggleFaq(this)">What discount do trade members receive?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">Trade pricing is discussed and confirmed at account approval. We do not publish a standard discount rate. Your account manager will provide detailed terms during onboarding. Net pricing applies to qualifying purchases and is not retroactive.</div></div></div></div><div class="faqg" id="fq5"><h2 class="faqgt">Estates &amp; Consignment</h2><div class="faqi on"><div class="faqq" onclick="toggleFaq(this)">What is the minimum value you consider for consignment?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">We typically consider individual objects with an estimated market value of $2,500 or above. For estate collections, we may consider lower individual values when the group has aggregate significance.</div></div></div><div class="faqi"><div class="faqq" onclick="toggleFaq(this)">What is your commission rate?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">Commission rates are agreed in writing before any consignment agreement is signed. All rates are clearly stated in our consignment contract; there are no hidden fees.</div></div></div></div><div class="faqg" id="fq6"><h2 class="faqgt">Returns &amp; Policy</h2><div class="faqi on"><div class="faqq" onclick="toggleFaq(this)">What is your return policy?<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 13 13"><path d="M6.5 1v11M1 6.5h11"/></svg></div><div class="faqa"><div class="faqai">Given the one-of-a-kind nature of most inventory, all sales are considered final unless the object arrives in a materially different condition than described at point of sale. We strongly encourage buyers to request condition reports and arrange viewings before purchase.</div></div></div></div></div></div><footer class="sftr"><div class="fgrd"><div><div class="fbl">NEWEL</div><p class="fbp">Since 1939 &mdash; 200 Lexington Avenue, New York.</p></div><div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li></ul></div><div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li></ul></div><div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li></ul></div><div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li></ul></div></div><div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span></div></footer></div>
+<div class="pg" id="pg-history">
+<div class="histh">
+  <div class="histhi ib"></div>
+  <div class="histhc">
+    <p class="eye">Our History</p>
+    <h1 style="font-family:var(--sd);font-size:clamp(44px,6vw,76px);font-weight:300;line-height:.92">Eight Decades<br>of the <em>Exceptional</em></h1>
+    <p style="font-family:var(--sf);font-size:18px;font-weight:300;line-height:1.7;color:var(--km);max-width:480px;margin-top:16px">Founded in New York City in 1939, Newel has grown from a family passion for collecting into the world&rsquo;s most comprehensive source for antiques, fine art, and decorative objects.</p>
+  </div>
+</div>
+<div style="background:var(--k);padding:64px 56px;text-align:center">
+  <blockquote style="font-family:var(--sd);font-size:clamp(22px,3.5vw,44px);font-weight:300;font-style:italic;color:var(--w);line-height:1.25;max-width:700px;margin:0 auto">&ldquo;The object that is truly exceptional has no period &mdash; it speaks across centuries, and its quality is self-evident to any eye that has been trained to see.&rdquo;</blockquote>
+  <p style="font-family:var(--ss);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--g);margin-top:26px">&mdash; Arthur Newel, Founder, 1939</p>
+</div>
+<div class="tline">
+<div class="tli"><div class="tll"><span class="tlyear">1939</span><div class="tlevt">Founded in a New York Townhouse</div><div class="tldet">Arthur Newel opens a small antiques gallery on East 53rd Street with a vision for sourcing and representing objects of genuine historical and aesthetic importance &mdash; not simply selling antiques, but stewarding them.</div></div><div class="tlc"><div class="tldot" style=""></div><div class="tlline"></div></div><div class="tlr"><div class="tlbox ia"></div></div></div>
+<div class="tli"><div class="tll"><div class="tlbox ib"></div></div><div class="tlc"><div class="tldot" style=""></div><div class="tlline"></div></div><div class="tlr"><span class="tlyear">1950s</span><div class="tlevt">Expansion and the Trade Relationship</div><div class="tldet">As New York&rsquo;s decorating community flourished, Newel became the essential source for the city&rsquo;s most prominent interior designers &mdash; establishing trade relationships that continue to define our practice today.</div></div></div>
+<div class="tli"><div class="tll"><span class="tlyear">1971</span><div class="tlevt">Move to Lexington Avenue</div><div class="tldet">A second generation of the Newel family moves to 200 Lexington Avenue &mdash; a landmark 50,000 square foot showroom spanning six floors that becomes the largest antique showroom in the world.</div></div><div class="tlc"><div class="tldot" style=""></div><div class="tlline"></div></div><div class="tlr"><div class="tlbox ic"></div></div></div>
+<div class="tli"><div class="tll"><div class="tlbox id"></div></div><div class="tlc"><div class="tldot" style=""></div><div class="tlline"></div></div><div class="tlr"><span class="tlyear">1980s</span><div class="tlevt">Hollywood, Filming &amp; Rental Program</div><div class="tldet">The Newel rental program grows to serve the film and television industry, with thousands of objects appearing in major productions. The collection&rsquo;s breadth and expertise become legendary in the industry.</div></div></div>
+<div class="tli"><div class="tll"><span class="tlyear">2000s</span><div class="tlevt">Fine Art, Sculpture &amp; Jewelry</div><div class="tldet">Third-generation leadership broadens the scope significantly &mdash; adding dedicated departments for fine art, sculpture, and jewelry, and introducing the artist representation program.</div></div><div class="tlc"><div class="tldot" style=""></div><div class="tlline"></div></div><div class="tlr"><div class="tlbox ie"></div></div></div>
+<div class="tli"><div class="tll"><div class="tlbox if"></div></div><div class="tlc"><div class="tldot" style=""></div><div class="tlline"></div></div><div class="tlr"><span class="tlyear">2020s</span><div class="tlevt">Digital Platform &amp; Global Reach</div><div class="tldet">Newel launches a comprehensive digital platform &mdash; expanding the collection&rsquo;s reach to 40,000+ registered clients worldwide while maintaining the New York showroom as the irreplaceable center of its operations.</div></div></div>
+<div class="tli"><div class="tll"><span class="tlyear">Today</span><div class="tlevt">85 Years of Exceptional Stewardship</div><div class="tldet">With 40,000+ objects in inventory, 5,000+ trade relationships, and a specialist team that sets the global standard for antique expertise, Newel continues the work its founder began in 1939.</div><a href="#" class="bp" style="margin-top:22px;display:inline-block">Explore the Collection</a></div><div class="tlc"><div class="tldot" style="box-shadow:0 0 0 6px rgba(214,173,83,.2)"></div><div class="tlline"></div></div><div class="tlr"></div></div>
+</div><footer class="sftr"><div class="fgrd"><div><div class="fbl">NEWEL</div><p class="fbp">Since 1939 &mdash; 200 Lexington Avenue, New York.</p></div><div><div class="fch">Shop</div><ul class="fcl"><li><a href="#">Furniture</a></li></ul></div><div><div class="fch">Trade</div><ul class="fcl"><li><a href="#">Trade Program</a></li></ul></div><div><div class="fch">Estates</div><ul class="fcl"><li><a href="#">Consignment</a></li></ul></div><div><div class="fch">Company</div><ul class="fcl"><li><a href="#">About Us</a></li></ul></div></div><div class="fbot"><span class="fcp">&copy; 2026 Newel Antiques Inc.</span></div></footer></div>
+
+<script>
+const pgmap={plp:'pg-plp',pdp:'pg-pdp',pdpart:'pg-pdpart',about:'pg-about',trade:'pg-trade',estates:'pg-estates',creators:'pg-creators',artist:'pg-artist',account:'pg-account',projects:'pg-projects',contact:'pg-contact',become:'pg-become',faq:'pg-faq',history:'pg-history'};
+const pgkeys=Object.keys(pgmap);
+function showPage(k){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  const t=document.getElementById(pgmap[k]);
+  if(t){t.classList.add('on');window.scrollTo({top:0,behavior:'instant'});}
+  document.querySelectorAll('.pb').forEach((b,i)=>b.classList.toggle('on',i===pgkeys.indexOf(k)));
+  setTimeout(rev,120);
+}
+function setView(v){
+  const g=document.getElementById('plpg'),gb=document.getElementById('gbtn'),lb=document.getElementById('lbtn');
+  if(v==='list'){g.style.gridTemplateColumns='1fr';lb.classList.add('on');gb.classList.remove('on');}
+  else{g.style.gridTemplateColumns='';gb.classList.add('on');lb.classList.remove('on');}
+}
+function showPD(){const d=document.getElementById('pjdetail');d.style.display='block';d.scrollIntoView({behavior:'smooth'});}
+function hidePD(){document.getElementById('pjdetail').style.display='none';}
+function toggleFaq(el){el.closest('.faqi').classList.toggle('on');}
+document.querySelectorAll('.abtn').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('.abtn').forEach(x=>x.classList.remove('on'));this.classList.add('on');}));
+document.querySelectorAll('.pdpt').forEach((t,i)=>{t.addEventListener('click',function(){const g=this.closest('.pdpgal');g.querySelectorAll('.pdpt').forEach(x=>x.classList.remove('on'));this.classList.add('on');const cls=['ia','ib','ic','id','ie'];const m=g.querySelector('.pdpmi');if(m)m.className='pdpmi '+(cls[i]||'ia');});});
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)';io.unobserve(x.target);}});},{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+function rev(){
+  document.querySelectorAll('.pg.on .trb,.pg.on .esst,.pg.on .av,.pg.on .absit,.pg.on .accc,.pg.on .pjcard,.pg.on .ctsc,.pg.on .bac,.pg.on .trt,.pg.on .tlevt,.pg.on .tldet,.pg.on .tcrd,.pg.on .cdc').forEach((el,i)=>{
+    el.style.opacity='0';el.style.transform='translateY(14px)';
+    el.style.transition=`opacity .6s ease ${i*.04}s,transform .6s ease ${i*.04}s`;
+    io.observe(el);
+  });
+}
+rev();
+
+function toggleFilter(hd){hd.closest('.fsec').classList.toggle('open');}
+// ── Mega nav ──────────────────────────────────────────────
+function toggleMega(key){
+  const all=document.querySelectorAll('.nav-cat[data-menu]');
+  all.forEach(el=>{
+    if(el.dataset.menu===key){el.classList.toggle('open');}
+    else{el.classList.remove('open');}
+  });
+}
+function closeMegas(){document.querySelectorAll('.nav-cat').forEach(el=>el.classList.remove('open'));}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('#sitenav')){closeMegas();}
+});
+function toggleDrawer(){
+  const d=document.getElementById('navDrawer');
+  const h=document.getElementById('navHam');
+  d.classList.toggle('open');
+  h.classList.toggle('open');
+  document.body.style.overflow=d.classList.contains('open')?'hidden':'';
+}
+function toggleDrItem(btn){btn.closest('.ndr-item').classList.toggle('open');}
+
+// ── Sticky compact on scroll ───────────────────────────────
+(function(){
+  const nav=document.getElementById('sitenav');
+  // Height of the proto nav bar
+  const pnavH=38;
+  let ticking=false;
+  function onScroll(){
+    if(!ticking){
+      requestAnimationFrame(()=>{
+        const scrollY=window.scrollY||window.pageYOffset;
+        if(scrollY>120){nav.classList.add('compact');}
+        else{nav.classList.remove('compact');}
+        ticking=false;
+      });
+      ticking=true;
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+})();
+</script>
+</body>
+</html>
